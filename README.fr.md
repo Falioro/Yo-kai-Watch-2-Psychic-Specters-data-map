@@ -1,0 +1,83 @@
+# Yo-kai-Watch-2-Psychic-Specters-data-map
+
+[Français](README.fr.md) | [English](README.md)
+
+Cartographie technique de **Yo-kai Watch 2 : Spectres Psychiques** (Nintendo
+3DS, version européenne) : conteneurs NCSD/NCCH/ExeFS/RomFS, archives `ARC0`,
+tables `.cfg.bin`, scripts `.xq`, PRNG et adresses `.code` — accompagnée
+d'outils Python autonomes (bibliothèque standard uniquement) pour re-vérifier
+chaque mesure soi-même.
+
+**Discipline de preuve :** chaque affirmation cite son **offset fichier** ou son
+**adresse `.code`/RAM** exacte. Ce qui n'est pas encore prouvé porte la balise
+`[à confirmer]`. Aucun fichier du jeu, binaire `.code`, sauvegarde ou clé n'est
+présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
+
+## Cible mesurée
+
+| Champ | Valeur |
+|---|---|
+| Jeu | Yo-kai Watch 2 : Spectres Psychiques (Level-5) — **Europe** (`En,Fr,De,Es,It,Nl,Ru`) |
+| Support | `.3ds` (CCI/NCSD), `4 Gio` (utilisé `0xE8D38000`), **non chiffrée** |
+| Product Code | `CTR-P-BYSP` |
+| Title ID | `00040000001B2900` |
+| `.code` décompressé | `0x761000` octets (`7 737 344` o), base ARM32 `0x00100000` |
+
+## Carte des systèmes
+
+| # | Page | Système | Statut |
+|---|---|---|---|
+| 00 | [Conteneur](docs/00-conteneur.md) | NCSD / NCCH / ExHeader / ExeFS / `.code` LZSS | ✅ |
+| 01 | [RomFS & ARC0](docs/01-romfs-arc0.md) | IVFC, `yw2_a.fa` (`28 587` fichiers), `yw2_lg_*.fa`, L5CC | ✅ |
+| 02 | [CfgBin](docs/02-cfgbin.md) | Format `.cfg.bin` T2b (UTF-8, Key Table, `node_size`) | ✅ |
+| 03 | [Tables](docs/03-tables.md) | 15 tables principales (`chara_base`, `chara_param`, `item_config`, `capsule`, `battle`, `soul`, `quest`, textes FR) | ✅ |
+| 05 | [Sauvegarde](docs/05-save.md) | ExHeader (`512 Kio`), `head.yw` / `game%d.yw`, `0x00815224`, `0x006055E0` | 🟡 |
+| 06 | [Aléa (PRNG)](docs/06-rng.md) | Xorshift128 (`0x0011FD60` / `0x00867700`), Xorshift128 float (`0x0061DF98`), LCG (`0x001751A4` / `0x0082C6A4`), MT19937 (`0x00303624`) | ✅ |
+| 10 | [Scripts `.xq`](docs/10-xq.md) | `XQ32` (`2 789 / 2 789` scripts, `15 394` fonctions, `418 263` instructions) | ✅ |
+| 11 | [Combat & Lueurs](docs/11-combat.md) | Table Vitesse (`94`), Bonus Tribu (`16`), Âmultimes (`4`), Croissance (`9`), Lueurs (`3`+`9`) | 🟡 |
+| 12 | [Stats, EXP & Âmes](docs/12-stats-et-yokai.md) | Courbes EXP (`0x0070885C` / `0x0040F0D0`), Gemmes d'âme (`0x007088B0` / `0x0040E110`) | 🟡 |
+| 99 | [Impasses](docs/99-impasses.md) | Journal des hypothèses réfutées | — |
+
+✅ prouvé · 🟡 partiel (vérification dynamique en attente) · ❌ inconnu
+
+## Outils (`tools/` — stdlib Python uniquement)
+
+| Script | Rôle |
+|---|---|
+| `tools/lzss.py` | Extraire et décompresser `.code` depuis un `.3ds` (0 octet d'écart contre CTRTool) |
+| `tools/l5cc.py` | Décompresser les flux L5CC (méthodes `0`..`4`) |
+| `tools/arc0_extract.py` | Lister et extraire n'importe quel fichier de `yw2_a.fa` ou `yw2_lg_*.fa` avec vérification CRC32 |
+| `tools/cfgbin.py` | Parseur CfgBin T2b (en-tête, `walk_nodes`, table de chaînes, Key Table, pied T2b) |
+| `tools/xq.py` | Parser et désassembler les scripts `XQ32` |
+| `tools/rng.py` | Implémentation bit-à-bit de `Xorshift128` (`0x0011FD60`) et `LCG` (`0x001751A4`) |
+| `tools/validate.py` | Valider en lecture seule les tables extraites contre [`data/tables.json`](data/tables.json) |
+
+## Démarrage rapide
+
+```powershell
+# 1. Tests unitaires autonomes (aucune ROM requise)
+python -m unittest discover -s tests -v
+
+# 2. Validation des tables extraites de votre propre dump
+python tools/validate.py --dir C:\chemin\vers\ykw2_work\extracted
+
+# 3. Tests complets avec artefacts locaux (hors dépôt)
+$env:YKW2_ROM  = "C:\chemin\vers\Yo-Kai Watch 2 - Psychic Specters (Europe) (En,Fr,De,Es,It,Nl,Ru).3ds"
+$env:YKW2_WORK = "C:\chemin\vers\ykw2_work"
+$env:YKW2_DIR  = "C:\chemin\vers\ykw2_work\extracted"
+python -m unittest discover -s tests -v
+```
+
+## FAQ pratique
+
+- **Pourquoi `yw2_a.fa` ne contient-il pas les textes français ?**
+  Dans Yo-kai Watch 2 EU, les textes et assets localisés sont séparés dans des
+  archives ARC0 dédiées par langue (`yw2_lg_fr.fa`, `yw2_lg_engb.fa`, etc.).
+- **Pourquoi aucune ROM ni aucun `.cfg.bin` n'est fourni ?**
+  Par sécurité et légalité ([LEGAL.md](LEGAL.md)). Tous les tests unitaires
+  fonctionnent sans fichier du jeu grâce à des images binaires synthétiques en
+  mémoire.
+- **Comment vérifier une autre version (US / JP / Fantômes Bouffis / Esprits Farceurs) ?**
+  Extrayez les tables avec `tools/arc0_extract.py` puis lancez
+  `tools/validate.py` : les différences de compteurs ou de tailles s'afficheront
+  ligne par ligne.

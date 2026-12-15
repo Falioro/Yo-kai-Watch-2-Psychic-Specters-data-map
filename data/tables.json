@@ -1,0 +1,232 @@
+{
+  "game": "Yo-kai Watch 2: Psychic Specters (EU)",
+  "product_code": "CTR-P-BYSP",
+  "title_id": "00040000001B2900",
+  "tables": [
+    {
+      "file": "chara_base_0.04c.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/character/chara_base_0.04c.cfg.bin",
+      "size": 110912,
+      "nodes": 1187,
+      "string_table_offset": 110416,
+      "encoding": "utf-8",
+      "tags": {
+        "CHARA_BASE_YOKAI_INFO": { "count": 604, "fields": 27, "stride": 120 },
+        "CHARA_BASE_INFO": { "count": 551, "fields": 14, "stride": 68 },
+        "CHARA_BASE_PART": { "count": 15, "fields": 2, "stride": 16 },
+        "YOKAI_GROUP_PROBABILITY_INFO": { "count": 7, "fields": 2, "stride": 16 }
+      }
+    },
+    {
+      "file": "chara_param_0.03a.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/character/chara_param_0.03a.cfg.bin",
+      "size": 195696,
+      "nodes": 1265,
+      "string_table_offset": 194752,
+      "encoding": "utf-8",
+      "tags": {
+        "CHARA_PARAM_INFO": { "count": 707, "fields": 53, "stride": 232 },
+        "BOSS_PARTS_INFO": { "count": 185, "fields": 29, "stride": 132 },
+        "CHARA_EVOLVE_INFO": { "count": 39, "fields": 2, "stride": 16 },
+        "CHARA_RANDOM_ACT_INFO": { "count": 31, "fields": 9, "stride": 44 }
+      }
+    },
+    {
+      "file": "chara_ability_0.04b.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/skill/chara_ability_0.04b.cfg.bin",
+      "size": 63632,
+      "nodes": 1625,
+      "string_table_offset": 63200,
+      "encoding": "utf-8",
+      "tags": {
+        "CHARA_ABILITY_CONFIG_INFO_EFF_DATA": { "count": 359, "fields": 19, "stride": 88 },
+        "CHARA_ABILITY_CONFIG_INFO": { "count": 358, "fields": 4, "stride": 24 },
+        "CHARA_ABILITY_EFFECT_INFO": { "count": 188, "fields": 18, "stride": 84 }
+      }
+    },
+    {
+      "file": "skill_config_0.03p.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/skill/skill_config_0.03p.cfg.bin",
+      "size": 76192,
+      "nodes": 2030,
+      "string_table_offset": 75792,
+      "encoding": "utf-8",
+      "tags": {
+        "SKILL_CONFIG_INFO": { "count": 1310, "fields": 9, "stride": 44 },
+        "SKILL_TORITUKU_INFO": { "count": 699, "fields": 4, "stride": 24 },
+        "SKILL_GROWTH_INFO": { "count": 9, "fields": 30, "stride": 136 },
+        "SPSKILL_POINT_INFO": { "count": 4, "fields": 1, "stride": 12 }
+      }
+    },
+    {
+      "file": "soul_config_0.04b.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/skill/soul_config_0.04b.cfg.bin",
+      "size": 19968,
+      "nodes": 1603,
+      "string_table_offset": 19568,
+      "encoding": "utf-8",
+      "tags": {
+        "SOUL_NORMAL_CONFIG_INFO": { "count": 387, "fields": 2, "stride": 16 },
+        "SOUL_NORMAL_CONFIG_INFO_DATA": { "count": 411, "fields": 1, "stride": 12 },
+        "SOUL_RARE_CONFIG_INFO": { "count": 27, "fields": 4, "stride": 24 }
+      }
+    },
+    {
+      "file": "item_config_0.04b.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/item/item_config_0.04b.cfg.bin",
+      "size": 130112,
+      "nodes": 2199,
+      "string_table_offset": 129456,
+      "encoding": "utf-8",
+      "tags": {
+        "ITEM_INDEX": { "count": 1054, "fields": 3, "stride": 20 },
+        "ITEM_SOUL": { "count": 415, "fields": 25, "stride": 112 },
+        "ITEM_CONSUME": { "count": 205, "fields": 23, "stride": 104 },
+        "ITEM_CREATURE": { "count": 198, "fields": 19, "stride": 88 },
+        "ITEM_IMPORTANT": { "count": 162, "fields": 18, "stride": 84 },
+        "ITEM_EQUIPMENT": { "count": 74, "fields": 25, "stride": 112 }
+      },
+      "invariants": [
+        {
+          "type": "tag_count_sum",
+          "target": "ITEM_INDEX",
+          "parts": ["ITEM_SOUL", "ITEM_CONSUME", "ITEM_CREATURE", "ITEM_IMPORTANT", "ITEM_EQUIPMENT"]
+        }
+      ]
+    },
+    {
+      "file": "capsule_config_0.03.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/capsule/capsule_config_0.03.cfg.bin",
+      "size": 104080,
+      "nodes": 3843,
+      "string_table_offset": 103296,
+      "encoding": "utf-8",
+      "tags": {
+        "CAPSULE_ITEM_INFO": { "count": 600, "fields": 11, "stride": 52 },
+        "CAPSULE_RATE_INFO": { "count": 142, "fields": 2, "stride": 16 },
+        "CAPSULE_RATE_INFO_DATA": { "count": 2759, "fields": 4, "stride": 24 }
+      },
+      "invariants": [
+        {
+          "type": "field_sum_in",
+          "tag": "CAPSULE_ITEM_INFO",
+          "field_indices": [6, 7, 8, 9, 10],
+          "allowed": [0, 100]
+        }
+      ]
+    },
+    {
+      "file": "legend_config_0.01b.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/character/legend_config_0.01b.cfg.bin",
+      "size": 928,
+      "nodes": 10,
+      "string_table_offset": 784,
+      "encoding": "utf-8",
+      "tags": {
+        "LEGEND_DATA_CONFIG": { "count": 8, "fields": 20, "stride": 92 }
+      }
+    },
+    {
+      "file": "combine_config.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/shop/combine_config.cfg.bin",
+      "size": 4128,
+      "nodes": 101,
+      "string_table_offset": 4000,
+      "encoding": "utf-8",
+      "tags": {
+        "COMBINE_INFO": { "count": 99, "fields": 8, "stride": 40 }
+      }
+    },
+    {
+      "file": "battle_config_0.09k.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/battle/battle_config_0.09k.cfg.bin",
+      "size": 11296,
+      "nodes": 486,
+      "string_table_offset": 9776,
+      "encoding": "utf-8",
+      "tags": {
+        "BTL_PURIFY_EXP_INFO": { "count": 120, "fields": 4, "stride": 24 },
+        "BTL_DROP_TABLE_INFO": { "count": 100, "fields": 2, "stride": 16 },
+        "BTL_TURN_WAIT_TIME_INFO": { "count": 94, "fields": 4, "stride": 24 },
+        "BTL_FRIEND_BONUS_INFO": { "count": 16, "fields": 5, "stride": 28 }
+      }
+    },
+    {
+      "file": "battle_command_0.04d.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/battle/battle_command_0.04d.cfg.bin",
+      "size": 228704,
+      "nodes": 3581,
+      "string_table_offset": 219840,
+      "encoding": "utf-8",
+      "tags": {
+        "BATTLE_COMMAND_INFO": { "count": 1564, "fields": 19, "stride": 88 },
+        "BATTLE_COMMAND_STEFF_INFO": { "count": 1761, "fields": 9, "stride": 44 },
+        "BATTLE_COMMAND_COND_INFO": { "count": 163, "fields": 3, "stride": 20 },
+        "BATTLE_AI_ACT_CONDITION": { "count": 86, "fields": 2, "stride": 16 }
+      }
+    },
+    {
+      "file": "common_enc_0.03a.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/battle/common_enc_0.03a.cfg.bin",
+      "size": 93984,
+      "nodes": 1392,
+      "string_table_offset": 93232,
+      "encoding": "utf-8",
+      "tags": {
+        "ENCOUNT_TABLE": { "count": 432, "fields": 30, "stride": 136 },
+        "ENCOUNT_CHARA": { "count": 956, "fields": 7, "stride": 36 }
+      }
+    },
+    {
+      "file": "quest_config_0.06b.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/quest/quest_config_0.06b.cfg.bin",
+      "size": 102832,
+      "nodes": 2764,
+      "string_table_offset": 82368,
+      "encoding": "utf-8",
+      "tags": {
+        "QUEST_CONFIG": { "count": 147, "fields": 17, "stride": 80 },
+        "QUEST_PHASE": { "count": 786, "fields": 9, "stride": 44 }
+      }
+    },
+    {
+      "file": "chara_text_fr.cfg.bin",
+      "archive": "yw2_lg_fr.fa",
+      "archive_path": "data/res/text/chara_text_fr.cfg.bin",
+      "size": 119328,
+      "nodes": 1159,
+      "string_table_offset": 58896,
+      "encoding": "utf-8",
+      "tags": {
+        "NOUN_INFO": { "count": 707, "fields": 14, "stride": 68 },
+        "TEXT_INFO": { "count": 448, "fields": 4, "stride": 24 }
+      }
+    },
+    {
+      "file": "item_text_fr.cfg.bin",
+      "archive": "yw2_lg_fr.fa",
+      "archive_path": "data/res/text/item_text_fr.cfg.bin",
+      "size": 159680,
+      "nodes": 2112,
+      "string_table_offset": 108992,
+      "encoding": "utf-8",
+      "tags": {
+        "NOUN_INFO": { "count": 1326, "fields": 14, "stride": 68 },
+        "TEXT_INFO": { "count": 782, "fields": 4, "stride": 24 }
+      }
+    }
+  ]
+}

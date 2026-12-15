@@ -1,0 +1,89 @@
+# Carnet d'adresses vérifiées — Yo-kai Watch 2 : Spectres Psychiques (EU)
+# Product Code: CTR-P-BYSP | Title ID: 00040000001B2900
+# Base de chargement .code (ARM32 LE) : 0x00100000 (taille 0x00761000)
+
+segments:
+  text: { start: 0x00100000, size: 0x005F32AC, pages_size: 0x005F4000 }
+  ro:   { start: 0x006F4000, size: 0x0011842C, pages_size: 0x00119000 }
+  data: { start: 0x0080D000, size: 0x00053934, pages_size: 0x00054000 }
+  bss:  { start: 0x00861000, size: 0x000BB088 }
+
+prng:
+  xorshift128_mod:
+    addr: 0x0011FD60
+    state_bss: 0x00867700
+    size_bytes: 16
+    callers_count: 89
+    proof: "Rizin pd @ 0x0011FD60 : lsl 11 / lsr 8 / lsr 19 sur [0x00867700], modulo via BL 0x00166A64"
+  xorshift128_seed:
+    addr: 0x0061DF24
+    callers_count: 62
+    proof: "Rizin pd @ 0x0061DF24..0x0061DF80 : état défaut 0x6C078966..0x03DF95B3, constante 0x6C078965 @ 0x0061DF94"
+  xorshift128_next_u32:
+    addr: 0x0061E028
+    callers_count: 46
+    proof: "Rizin pd @ 0x0061E028..0x0061E04C : Xorshift128 (11, 8, 19) sur r0[0..3]"
+  xorshift128_float:
+    addr: 0x0061DF98
+    callers_count: 19
+    proof: "Rizin pd @ 0x0061DF98 : Xorshift128 sur r0[0..3], bic #0xFF000000, vcvt.f32.u32, vmul [0x0061DFD8]"
+  lcg_next:
+    addr: 0x001751A4
+    state_data: 0x0082C6A4
+    size_bytes: 4
+    callers_count: 4
+    proof: "Rizin pd @ 0x001751A4 : mla avec 0x0019660D (@0x1751C8) + 0x3C6EF35F (@0x1751CC), lsr #16"
+  mt19937_init:
+    addr: 0x00303624
+    proof: "Rizin pd @ 0x00303624 : boucle 624 (0x270) mots, multiplicateur 0x10DCD (@0x3036B8)"
+
+save:
+  singleton_root_ptr:
+    addr: 0x00815224
+    proof: "Chargé à 0x00605844 et 0x0060566C lors du formatage game%d.yw (@0x0060712C)"
+  load_or_open_save:
+    addr: 0x006055E0
+    io_callee: 0x002033F4
+    proof: "Rizin pd @ 0x006055E0, appelé depuis 0x00605888 et 0x006093A4"
+
+helpers:
+  aeabi_uidivmod:
+    addr: 0x00166A64
+    proof: "Appelé à 0x0011FD9C pour le modulo r0 % bound dans xorshift128_mod"
+  int_pow:
+    addr: 0x001F982C
+    proof: "Appelé à 0x0040F090 avec r1=3 (L^3) dans le calcul d'EXP"
+
+exp_and_souls:
+  exp_curve_factors_ro:
+    addr: 0x0070885C
+    count: 7
+    proof: "7 float32 [1.00, 0.80, 0.87, 0.94, 1.06, 1.13, 1.20], xrefs pools 0x0040F0CC & 0x0040F1A8"
+  exp_level_calc:
+    addr: 0x0040F0D0
+    proof: "Rizin pd @ 0x0040F070..0x0040F10C : cmp #99, pow(L,3), vmul par table 0x0070885C"
+  soul_rank_mult_ro:
+    addr: 0x007088B0
+    count: 6
+    proof: "6 float32 [1.00, 1.08, 1.16, 1.24, 1.32, 1.40], xref pool 0x0040E1B4"
+  soul_combine_exp:
+    addr: 0x0040E110
+    proof: "Rizin pd @ 0x0040E110..0x0040E194 : 5000 (0x1388) si rare, +50%/+20%, vmla.f32"
+  chara_param_singleton:
+    addr: 0x008156D8
+    proof: "Chargé dans exp_level_calc (@0x0040F0F4) et stat_calc (@0x0040F910)"
+  stat_calc_end:
+    addr: 0x0040F8E0
+    proof: "5x strh [r4+0..8], pool @0x0040F910..0x0040F920 : 1/198 (0x3BA57EB5), 1.0, 999 (0x3E7), 1/98 (0x3C272F05)"
+
+anchors_ro:
+  yw2_a_fa: 0x001060AD
+  yw2_lg_prefix: 0x00106048
+  arc0_magic: 0x001228C4
+  xq32_magic: 0x0021308C
+  head_yw: 0x00504A10
+  game_fmt_yw: 0x0060712C
+  chara_param_tag: 0x0068F210
+  btl_friend_bonus_tag: 0x00691928
+  capsule_item_tag: 0x006923A4
+  config_paths_start: 0x0080441C
