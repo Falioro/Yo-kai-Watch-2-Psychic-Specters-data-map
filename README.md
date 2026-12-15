@@ -1,0 +1,1 @@
+# Yo-kai-Watch-2-Psychic-Specters-data-map
