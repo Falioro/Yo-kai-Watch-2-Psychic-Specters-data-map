@@ -78,4 +78,6 @@ python tools/lzss.py "Yo-Kai Watch 2 - Psychic Specters (Europe) (En,Fr,De,Es,It
   `B536DFCE0A7138F2D5691532604D782B1EA3E20731120CC662BAEE118C370547`
 - SHA-256 de `exefs/code.bin` décompressé par `ctrtool 1.3.0` :
   `B536DFCE0A7138F2D5691532604D782B1EA3E20731120CC662BAEE118C370547`
-- Vérification contre un dump FCRAM sous Azahar (`0x00100000`) : `[à confirmer]` (Phase 5).
+- **Vérification contre la FCRAM sous Azahar (`-g 24689`, `arm-none-eabi-gdb`) : `0` octet d'écart sur `7 386 840` octets :**
+  - `.text` (`0x00100000`–`0x006F32AC`, `6 238 892` o) : **`0` écart**, SHA-256 `24CA4795DE0B5BB4D126A85A8FDC7C700388D66D329B1287D6CAD0D5EF35A7C4`
+  - `.ro` (`0x006F4000`–`0x0080C42C`, `1 147 948` o) : **`0` écart**, SHA-256 `2732B43AA0577EBAB0C3ABB2489EA9DE324800C9D066035053C67FDB5007AD51`
