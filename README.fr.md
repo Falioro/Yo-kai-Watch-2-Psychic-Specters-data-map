@@ -34,7 +34,7 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | 05 | [Sauvegarde](docs/05-save.md) | ExHeader (`512 Kio`), `head.yw` / `game%d.yw`, `0x00815224`, `0x006055E0` | 🟡 |
 | 06 | [Aléa (PRNG)](docs/06-rng.md) | Xorshift128 (`0x0011FD60` / `0x00867700`), Xorshift128 float (`0x0061DF98`), LCG (`0x001751A4` / `0x0082C6A4`), MT19937 (`0x00303624`) | ✅ |
 | 10 | [Scripts `.xq`](docs/10-xq.md) | `XQ32` (`2 789 / 2 789` scripts, `15 394` fonctions, `418 263` instructions) | ✅ |
-| 11 | [Combat & Lueurs](docs/11-combat.md) | Table Vitesse (`94`), Bonus Tribu (`16`), Âmultimes (`4`), Croissance (`9`), Lueurs (`3`+`9`) | 🟡 |
+| 11 | [Combat, Dégâts & Amitié](docs/11-combat.md) | Décompilation C Ghidra : dégâts (`0x0056E330`), précision (`0x0056DBBC`), amitié (`0x00659CD4`), Vitesse, Tribu, Lueurs, IA | ✅ |
 | 12 | [Stats, EXP & Âmes](docs/12-stats-et-yokai.md) | Courbes EXP (`0x0070885C` / `0x0040F0D0`), Gemmes d'âme (`0x007088B0` / `0x0040E110`) | 🟡 |
 | 99 | [Impasses](docs/99-impasses.md) | Journal des hypothèses réfutées | — |
 
