@@ -50,6 +50,7 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | `tools/cfgbin.py` | Parseur CfgBin T2b (en-tête, `walk_nodes`, table de chaînes, Key Table, pied T2b) |
 | `tools/xq.py` | Parser et désassembler les scripts `XQ32` |
 | `tools/rng.py` | Implémentation bit-à-bit de `Xorshift128` (`0x0011FD60`) et `LCG` (`0x001751A4`) |
+| `tools/yw_save.py` | Déchiffrer / chiffrer le flux `YWCipher` (`head.yw`, `ODD_PRIMES @ 0x0070865A`) |
 | `tools/validate.py` | Valider en lecture seule les tables extraites contre [`data/tables.json`](data/tables.json) |
 
 ## Démarrage rapide

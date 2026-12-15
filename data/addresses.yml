@@ -45,6 +45,22 @@ save:
     addr: 0x006055E0
     io_callee: 0x002033F4
     proof: "Rizin pd @ 0x006055E0, appelé depuis 0x00605888 et 0x006093A4"
+  odd_primes_ro:
+    addr: 0x0070865A
+    count: 256
+    proof: "u16[256] [3, 5, ..., 1621], pools 0x0040EC30 & 0x0040ECE8"
+  ywcipher_apply:
+    addr: 0x0040EB88
+    proof: "Rizin pd @ 0x0040EBA0..0x0040EC2C : XOR via ODD_PRIMES[table[(i>>8)&0xFF]]"
+  ywcipher_encrypt_entry:
+    addr: 0x0040EC34
+    proof: "Appelé à 0x003B280C, 0x003DF004, 0x0048713C suivi de CRC32 0x001677B0"
+  save_crc32:
+    addr: 0x001677B0
+    proof: "Appelé juste après 0x0040EC34 (@0x003DF014, @0x003B281C)"
+  aes_sbox_ro:
+    addr: 0x0070D2CC
+    proof: "S-box AES-128 standard (63 7C 77 7B F2 6B 6F C5), pools 0x006B8158 & 0x006B8764"
 
 helpers:
   aeabi_uidivmod:
