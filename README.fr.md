@@ -33,6 +33,7 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | 03 | [Tables](docs/03-tables.md) | 15 tables principales (`chara_base`, `chara_param`, `item_config`, `capsule`, `battle`, `soul`, `quest`, textes FR) | ✅ |
 | 05 | [Sauvegarde](docs/05-save.md) | ExHeader (`512 Kio`), `head.yw` / `game%d.yw`, `0x00815224`, `0x006055E0` | 🟡 |
 | 06 | [Aléa (PRNG)](docs/06-rng.md) | Xorshift128 (`0x0011FD60` / `0x00867700`), Xorshift128 float (`0x0061DF98`), LCG (`0x001751A4` / `0x0082C6A4`), MT19937 (`0x00303624`) | ✅ |
+| 07 | [Bingo-kai](docs/07-bingo-kai.md) | `8` machines (`68` pièces), `600` lots, `142` tables (`2 759` taux), Bingo-kai Oni & Gagnant | ✅ |
 | 09 | [Sceaux légendaires](docs/09-legende.md) | `legend_config_0.01b.cfg.bin` (`8` légendaires × `8` requis + drapeaux d'indice) | ✅ |
 | 10 | [Scripts `.xq`](docs/10-xq.md) | `XQ32` (`2 789 / 2 789` scripts, `15 394` fonctions, `418 263` instructions) | ✅ |
 | 11 | [Combat, Dégâts & Amitié](docs/11-combat.md) | Décompilation C Ghidra : dégâts (`0x0056E330`), précision (`0x0056DBBC`), critiques (`0x00570500`), paliers `-8..+8` (`0x0055D10C`), amitié (`0x00659CD4`), Vitesse, Tribu, Lueurs, IA | ✅ |
@@ -52,6 +53,7 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | `tools/xq.py` | Parser et désassembler les scripts `XQ32` |
 | `tools/rng.py` | Implémentation bit-à-bit de `Xorshift128` (`0x0011FD60`) et `LCG` (`0x001751A4`) |
 | `tools/yw_save.py` | Déchiffrer / chiffrer le flux `YWCipher` (`head.yw`, `ODD_PRIMES @ 0x0070865A`) |
+| `tools/capsule.py` | Lister les 8 machines Bingo-kai, leurs 68 pièces et les probabilités des 142 tables |
 | `tools/validate.py` | Valider en lecture seule les tables extraites contre [`data/tables.json`](data/tables.json) |
 
 ## Démarrage rapide

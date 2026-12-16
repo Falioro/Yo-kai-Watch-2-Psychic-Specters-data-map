@@ -123,6 +123,19 @@
       ]
     },
     {
+      "file": "capsule_machine_config_0.03.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/capsule/capsule_machine_config_0.03.cfg.bin",
+      "size": 2240,
+      "nodes": 94,
+      "string_table_offset": 1936,
+      "encoding": "utf-8",
+      "tags": {
+        "CAPSULE_MACHINE_CONFIG_INFO": { "count": 8, "fields": 1, "stride": 12 },
+        "CAPSULE_MACHINE_CONFIG_INFO_DATA": { "count": 68, "fields": 4, "stride": 24 }
+      }
+    },
+    {
       "file": "legend_config_0.01b.cfg.bin",
       "archive": "yw2_a.fa",
       "archive_path": "data/res/character/legend_config_0.01b.cfg.bin",
