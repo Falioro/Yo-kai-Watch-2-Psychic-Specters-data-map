@@ -108,6 +108,22 @@ battle:
   apply_damage_wrapper:
     addr: 0x0056FFD4
     proof: "Ghidra C : appelle FUN_0056e330, gère contre/absorption/drapeaux faiblesse et plafond 999 (@0x0057042C)"
+  calc_crit:
+    addr: 0x00570500
+    proof: "Ghidra C : scale=64.0 (0xD24246F9), bonus flâne +6 (0xD29257B0=6.5), roll(0, 64*99) < (1+bonus)*64"
+  hit_orchestrator:
+    addr: 0x00570F08
+    proof: "Ghidra C : enchaîne FUN_0056dbbc (précision), garde (+0x3C8 bit 0x20 / +0x348), FUN_00570500 (crit), FUN_00571dd0 (envoûtement)"
+  stat_stage_lookup:
+    addr: 0x0055D10C
+    table_data: 0x0081BF80
+    proof: "Rizin pd @ 0x0055D10C : clamp [-8,+8], 17 CRC32 @ 0x0081BF80..0x0081BFC0 -> 10%..200% dans battle_variable_config_0.09b"
+  get_effective_stat:
+    addr: 0x0065F588
+    proof: "Ghidra C : appelé par FUN_00662c34 (STR=4), applique FUN_0055d10c (paliers -8..+8)"
+  friend_rate_row_lookup:
+    addr: 0x006521E0
+    proof: "Ghidra C : vérifie owned_count < 6, extrait nibble classe à chara_param+0x20, indexe table 22 o (u16[11])"
   calc_befriend:
     addr: 0x00659CD4
     proof: "Ghidra C : table u16[11] via FUN_006521e0, food x1.5 (0xD854C36D) / x0.4 (0x0EEE0DA5), scale=625*16=10000 (@0x0065A054), canal 1"

@@ -57,7 +57,34 @@ Constantes lues dans `battle_variable_config_0.09b.cfg.bin` (`201` entrées `VAL
 
 ---
 
-## 3. Formule d'Amitié / Befriending (`FUN_00659cd4`, `0x00659CD4`)
+## 3. Coups critiques (`FUN_00570500`, `0x00570500`) & Paliers de stats (`FUN_0055d10c`, `0x0055D10C`)
+
+### Jet de coup critique (`FUN_00570500`, appelé depuis l'orchestrateur `FUN_00570f08`)
+- Vérifie d'abord l'immunité critique de la cible (`[0x00570784]`, ex. *Peau brillante* / *Cou de girafe*).
+- Constantes lues dans `battle_variable_config_0.09b.cfg.bin` :
+  - Facteur d'échelle `scale = 64.0` (`0xD24246F9 @ 0x015C`, pool `0x0057078C`) ;
+  - Bonus si la cible flâne (`bit 0x08` sur `cible + 0x3C8`) : `(int)6.5 = +6` (`0xD29257B0 @ 0x016C`, pool `0x00570790`).
+- Somme `bonus` = critique propre de l'Attaque (`FUN_006588b0`) + `+6` (flâne) + talents/équipements (`[0x00570794]`, `[0x00570798]`, `[0x0057079C]`).
+- Tirage sur le **canal 0** : `roll = FUN_0055d920(0, scale * 99)` ; **critique (`return 1`)** si `roll < (1 + bonus) * scale`, soit exactement **`(1 + bonus) / 99`**.
+
+### Paliers de stats (`-8` à `+8`, `FUN_0065f588` → `FUN_0055d10c`)
+`FUN_0055d10c` borne le palier dans `[-8, +8]` (`cmn r0, #8` / `cmp r0, #8`) et lit un tableau de **17 CRC32** en `.data @ 0x0081BF80..0x0081BFC0`, résolus en pourcentages entiers (`i32`) dans `battle_variable_config_0.09b.cfg.bin` (`@0x03FC..@0x04FC`) :
+
+| Palier | Offset `battle_variable_config_0.09b` | Valeur (`%`) | Palier | Offset `battle_variable_config_0.09b` | Valeur (`%`) |
+|---:|---|---:|---:|---|---:|
+| `-8` | `0x04FC` (`0x732DB3FD`) | `10` (`×0.10`) | `+1` | `0x046C` (`0x070304CC`) | `110` (`×1.10`) |
+| `-7` | `0x04EC` (`0xE392AE6C`) | `15` (`×0.15`) | `+2` | `0x045C` (`0x9E0A5576`) | `120` (`×1.20`) |
+| `-6` | `0x04DC` (`0x94959EFA`) | `20` (`×0.20`) | `+3` | `0x044C` (`0xE90D65E0`) | `130` (`×1.30`) |
+| `-5` | `0x04CC` (`0x0D9CCF40`) | `30` (`×0.30`) | `+4` | `0x043C` (`0x7769F043`) | `140` (`×1.40`) |
+| `-4` | `0x04BC` (`0x7A9BFFD6`) | `40` (`×0.40`) | `+5` | `0x042C` (`0x006EC0D5`) | `150` (`×1.50`) |
+| `-3` | `0x04AC` (`0xE4FF6A75`) | `55` (`×0.55`) | `+6` | `0x041C` (`0x9967916F`) | `160` (`×1.60`) |
+| `-2` | `0x049C` (`0x93F85AE3`) | `70` (`×0.70`) | `+7` | `0x040C` (`0xEE60A1F9`) | `180` (`×1.80`) |
+| `-1` | `0x048C` (`0x0AF10B59`) | `85` (`×0.85`) | `+8` | `0x03FC` (`0x7EDFBC68`) | `200` (`×2.00`) |
+| `0` | `0x047C` (`0xC69E02AD`) | `100` (`×1.00`) | | | |
+
+---
+
+## 4. Formule d'Amitié / Befriending (`FUN_00659cd4`, `0x00659CD4`)
 
 1. Charge la ligne `u16[11]` de la classe d'amitié via `FUN_006521e0(save_ctx, chara_param, owned_count)` :
    - `row[0]` = dénominateur de base $N$ (`8, 16, 32, 64, 128, 256, 512, 1024`) ;
@@ -74,7 +101,7 @@ Constantes lues dans `battle_variable_config_0.09b.cfg.bin` (`201` entrées `VAL
 
 ---
 
-## 4. Tables `.cfg.bin` vérifiées (Vitesse, Tribu, Âmultimes, Lueurs, IA)
+## 5. Tables `.cfg.bin` vérifiées (Vitesse, Tribu, Âmultimes, Lueurs, IA)
 
 - **Table de Vitesse (`BTL_TURN_WAIT_TIME_INFO`, `battle_config_0.09k.cfg.bin`, `@0x001F0`..`@0x00AA8`, `94` entrées × `24` o) :**
   `[1, 156..187, 123]` → `[20, 150..181, 117]` → ... → `[999, 36..54, 30]`.
@@ -85,4 +112,4 @@ Constantes lues dans `battle_variable_config_0.09b.cfg.bin` (`201` entrées `VAL
 - **Lueurs / Wisps (`battle_config_0.09k.cfg.bin`) :**
   `BTL_SPIRIT_APPEAR_LV_INFO` (`@0x0AD4`..`@0x0AF4` : `≥5 → +10%`, `≥0 → +5%`, `<0 → 0%`) et `BTL_SPIRIT_APPEAR_TIME_INFO` (`@0x0B18`..`@0x0B98` : tours `6, 12, 18, 24, 30, 36, 42, 48, 54` → `+5%..+40%`).
 - **Conditions IA de combat :** table de dispatch `.data @ 0x0083EA00..0x0083EC40+` reliant chaque nom de condition (`IsActorToritukuBad @ 0x00809D2C` → `0x0059167C`, `IsTargetForwardWazaDamageDown @ 0x00809EA4` → `0x005927DC`, etc.) à sa fonction d'évaluation ; règles stockées dans `battle_ai_0.01.cfg.bin` (`4 864` o).
-- `[à confirmer]` Adresse `.code` exacte du jet de coup critique `(1 + bonus) / 99` et de la table des 17 paliers de stats (`-8..+8`).
+- **Limite d'amitié (`FUN_006521e0`, `0x006521E0`) :** vérifie `owned_count < 6` (`cmp r2, #5`), lit le nibble de classe d'amitié à `chara_param + 0x20` (`>> (owned_count * 4) & 0xF`) et indexe la table de `22` octets (`u16[11]`).
