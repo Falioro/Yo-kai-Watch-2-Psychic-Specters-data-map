@@ -39,6 +39,8 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | 11 | [Combat, Dégâts & Amitié](docs/11-combat.md) | Décompilation C Ghidra : dégâts (`0x0056E330`), précision (`0x0056DBBC`), critiques (`0x00570500`), paliers `-8..+8` (`0x0055D10C`), amitié (`0x00659CD4`), Vitesse, Tribu, Lueurs, IA | ✅ |
 | 12 | [Stats, EXP & Âmes](docs/12-stats-et-yokai.md) | Courbes EXP (`0x0070885C` / `0x0040F0D0`), Gemmes d'âme (`0x007088B0` / `0x0040E110`) | 🟡 |
 | 13 | [Météo, Heure & Terreur](docs/13-meteo-et-heure.md) | Horloge (`0x0082C748`), `weather_schedule` (`22`), `weather_forecast` (`66`), Blasters (`14` `ORGE_STAGE`) | 🟡 |
+| 16 | [Objets, Fusions & Boutiques](docs/16-objets-fusions-boutiques.md) | `item_config` (`1 054` objets), `combine_config` (`99` fusions), `91` boutiques (`710` articles, `419` conditions) | ✅ |
+| 17 | [Quêtes & Rencontres](docs/17-quetes-et-monde.md) | `quest_config_0.06b` (`147` quêtes, `786` phases, `163` récompenses), `quest_text_fr` (`753`), `common_enc` (`432`) | ✅ |
 | 99 | [Impasses](docs/99-impasses.md) | Journal des hypothèses réfutées | — |
 
 ✅ prouvé · 🟡 partiel (vérification dynamique en attente) · ❌ inconnu
@@ -55,6 +57,8 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | `tools/rng.py` | Implémentation bit-à-bit de `Xorshift128` (`0x0011FD60`) et `LCG` (`0x001751A4`) |
 | `tools/yw_save.py` | Déchiffrer / chiffrer le flux `YWCipher` (`head.yw`, `ODD_PRIMES @ 0x0070865A`) |
 | `tools/capsule.py` | Lister les 8 machines Bingo-kai, leurs 68 pièces et les probabilités des 142 tables |
+| `tools/items.py` | Inspecter les `1 054` objets, `99` fusions et `91` boutiques (`710` articles) |
+| `tools/quests.py` | Lister/filtrer les `147` quêtes (`786` phases) et textes `quest_text_fr` |
 | `tools/validate.py` | Valider en lecture seule les tables extraites contre [`data/tables.json`](data/tables.json) |
 
 ## Démarrage rapide
