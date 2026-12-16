@@ -131,6 +131,14 @@ battle:
     addr: 0x0083EA00
     proof: "Table (string_ptr, 0, fn_ptr) : IsActorToritukuBad -> 0x0059167C, IsTargetForwardWazaDamageDown -> 0x005927DC"
 
+clock_and_weather:
+  clock_singleton_data:
+    addr: 0x0082C748
+    proof: "Chargé à 0x005F6EF4 à côté du calcul journalier 86400 s (0x15180 @ 0x005F6EE8)"
+  orge_time_rtti_ro:
+    addr: 0x007F1B0D
+    proof: "RTTI N2yw15ywCLoopOrgeTimeE dans .ro"
+
 anchors_ro:
   yw2_a_fa: 0x001060AD
   yw2_lg_prefix: 0x00106048

@@ -240,6 +240,58 @@
         "NOUN_INFO": { "count": 1326, "fields": 14, "stride": 68 },
         "TEXT_INFO": { "count": 782, "fields": 4, "stride": 24 }
       }
+    },
+    {
+      "file": "weather_schedule_0.01h.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/weather/weather_schedule_0.01h.cfg.bin",
+      "size": 3024,
+      "nodes": 30,
+      "string_table_offset": 2752,
+      "encoding": "utf-8",
+      "tags": {
+        "WEATHER_SCHEDULE_INFO": { "count": 2, "fields": 1, "stride": 12 },
+        "WEATHER_SCHEDULE_INFO_DATA": { "count": 22, "fields": 27, "stride": 120 }
+      }
+    },
+    {
+      "file": "weather_forecast.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/weather/weather_forecast.cfg.bin",
+      "size": 2272,
+      "nodes": 102,
+      "string_table_offset": 1504,
+      "encoding": "utf-8",
+      "tags": {
+        "WEATHER_FORECAST_INFO": { "count": 2, "fields": 1, "stride": 12 },
+        "WEATHER_FORECAST_INFO_DATA": { "count": 10, "fields": 2, "stride": 16 },
+        "WEATHER_FORECAST_INFO_DATA_RATE": { "count": 66, "fields": 2, "stride": 16 }
+      }
+    },
+    {
+      "file": "orge_time_stage.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/orge/orge_time_stage.cfg.bin",
+      "size": 4816,
+      "nodes": 85,
+      "string_table_offset": 3728,
+      "encoding": "utf-8",
+      "tags": {
+        "ORGE_STAGE": { "count": 14, "fields": 14, "stride": 68 },
+        "ORGE_RANDOM": { "count": 68, "fields": 8, "stride": 40 }
+      }
+    },
+    {
+      "file": "orge_time_variable_config.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/orge/orge_time_variable_config.cfg.bin",
+      "size": 928,
+      "nodes": 50,
+      "string_table_offset": 816,
+      "encoding": "utf-8",
+      "tags": {
+        "VALUE_INFO": { "count": 48, "fields": 2, "stride": 16 }
+      }
     }
   ]
 }

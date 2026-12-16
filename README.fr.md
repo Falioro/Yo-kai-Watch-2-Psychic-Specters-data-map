@@ -38,6 +38,7 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | 10 | [Scripts `.xq`](docs/10-xq.md) | `XQ32` (`2 789 / 2 789` scripts, `15 394` fonctions, `418 263` instructions) | ✅ |
 | 11 | [Combat, Dégâts & Amitié](docs/11-combat.md) | Décompilation C Ghidra : dégâts (`0x0056E330`), précision (`0x0056DBBC`), critiques (`0x00570500`), paliers `-8..+8` (`0x0055D10C`), amitié (`0x00659CD4`), Vitesse, Tribu, Lueurs, IA | ✅ |
 | 12 | [Stats, EXP & Âmes](docs/12-stats-et-yokai.md) | Courbes EXP (`0x0070885C` / `0x0040F0D0`), Gemmes d'âme (`0x007088B0` / `0x0040E110`) | 🟡 |
+| 13 | [Météo, Heure & Terreur](docs/13-meteo-et-heure.md) | Horloge (`0x0082C748`), `weather_schedule` (`22`), `weather_forecast` (`66`), Blasters (`14` `ORGE_STAGE`) | 🟡 |
 | 99 | [Impasses](docs/99-impasses.md) | Journal des hypothèses réfutées | — |
 
 ✅ prouvé · 🟡 partiel (vérification dynamique en attente) · ❌ inconnu
