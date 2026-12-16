@@ -35,6 +35,21 @@ fichiers `.cfg.bin` dans `yw2_a.fa` (`data/res/capsule/`), vérifiés par
 - **Tables de tirage (`CAPSULE_RATE_INFO`, `142` tables) :** `113` tables ont
   une somme de poids égale à `100`, `24` tables à `200`.
 
+## Algorithme de tirage prouvé dans `.code` (`ywCLoopCapsule`, `FUN_0040b81c`)
+
+Décompilé avec Ghidra headless (`N2yw14ywCLoopCapsuleE @ 0x007F1A9B`, vtable
+`@0x007FADE4`, routine de tirage **`0x0040B81C`**) :
+
+1. **État Xorshift128 sauvegardé par slot (`16` octets = `4 × u32`) :**
+   - Gestionnaire en RAM : `*(*(0x0081524C) + 0x10)` (lecture `0x006496A0`, écriture `0x004742A8`).
+   - Index de slot : **`slot = pool_index - 1`** (`CAPSULE_RATE_INFO.field[1] - 1`),
+     ou **`slot = 0x3C` (`60`)** par défaut et pour le **Bingo-kai Oni** (`bound = 10 000 = 0x2710 @ 0x0040BC60`).
+2. **Sélection du lot :** `0x00674668` calcule `state[3] % total_weight` **sans avancer l'état**, puis le jeu prend `roll = (state[3] % total_weight) + 1` et sélectionne le premier lot dont le poids cumulé atteint `roll`.
+3. **Avancement :** `0x0061E028(&state)` avance l'état Xorshift128 de **1 pas** et le sauvegarde (`0x004742A8`).
+4. **Couleur de capsule :** utilise `(new_state[3] % sum(weights)) + 1` sur `CAPSULE_ITEM_INFO.fields[6..10]` sans réavancer l'état.
+
+👉 **Tous les Bingo-kai (les 8 machines à pièces + le Bingo-kai Oni) sont donc 100 % prédictibles** dès que l'état Xorshift128 du slot est lu (en RAM via Azahar + GDB ou depuis la sauvegarde déchiffrée).
+
 ## Exemple d'usage
 
 ```powershell
@@ -43,4 +58,8 @@ python tools/capsule.py --dir C:\chemin\vers\extracted --machines
 
 # Afficher les probabilités exactes de la Pièce rouge (Présent : 0x4742B5C2, Passé : 0x49993DF0)
 python tools/capsule.py --dir C:\chemin\vers\extracted --pool 0x4742B5C2
+
+# Prédire les 10 prochains tirages à partir d'un état Xorshift128 (x y z w)
+python tools/crank_predict.py --dir C:\chemin\vers\extracted `
+    --pool 0x4742B5C2 --state 0x6C078966 0xDD5254A5 0xB9523B81 0x03DF95B3 --count 10
 ```

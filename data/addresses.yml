@@ -139,6 +139,23 @@ clock_and_weather:
     addr: 0x007F1B0D
     proof: "RTTI N2yw15ywCLoopOrgeTimeE dans .ro"
 
+capsule_crank:
+  loop_capsule_vtable:
+    addr: 0x007FADE4
+    proof: "RTTI N2yw14ywCLoopCapsuleE (@0x007F1A9B -> typeinfo 0x007F144C -> vtable 0x007FADE4)"
+  capsule_draw:
+    addr: 0x0040B81C
+    proof: "Ghidra C : slot = pool_index-1 (ou 0x3C Oni), lit 4x u32 via 0x006496A0, roll via 0x00674668, avance via 0x0061E028, écrit via 0x004742A8"
+  capsule_save_mgr_ptr:
+    addr: 0x0081524C
+    proof: "Pool 0x0040BC5C dans FUN_0040b81c : *(*(0x0081524C) + 0x10) porte les slots Xorshift128 du Bingo-kai"
+  capsule_cfg_mgr_ptr:
+    addr: 0x0081546C
+    proof: "Pool 0x0040BC14 dans FUN_0040b81c"
+  xorshift128_peek_mod:
+    addr: 0x00674668
+    proof: "Rizin pd @ 0x00674668 : retourne state[3] % bound sans avancer l'état"
+
 anchors_ro:
   yw2_a_fa: 0x001060AD
   yw2_lg_prefix: 0x00106048

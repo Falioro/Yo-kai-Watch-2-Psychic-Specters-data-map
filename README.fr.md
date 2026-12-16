@@ -57,6 +57,7 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | `tools/rng.py` | Implémentation bit-à-bit de `Xorshift128` (`0x0011FD60`) et `LCG` (`0x001751A4`) |
 | `tools/yw_save.py` | Déchiffrer / chiffrer le flux `YWCipher` (`head.yw`, `ODD_PRIMES @ 0x0070865A`) |
 | `tools/capsule.py` | Lister les 8 machines Bingo-kai, leurs 68 pièces et les probabilités des 142 tables |
+| `tools/crank_predict.py` | Prédire les prochains tirages Bingo-kai (lot + couleur de capsule, prouvé via `0x0040B81C`) |
 | `tools/items.py` | Inspecter les `1 054` objets, `99` fusions et `91` boutiques (`710` articles) |
 | `tools/quests.py` | Lister/filtrer les `147` quêtes (`786` phases) et textes `quest_text_fr` |
 | `tools/validate.py` | Valider en lecture seule les tables extraites contre [`data/tables.json`](data/tables.json) |
