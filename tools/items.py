@@ -152,9 +152,16 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--shops", action="store_true", help="afficher les 91 boutiques (nécessite --archive)")
     args = parser.parse_args(argv)
 
-    names = build_name_resolver(args.dir)
-    items = parse_items((args.dir / "item_config_0.04b.cfg.bin").read_bytes())
-    combines = parse_combines((args.dir / "combine_config.cfg.bin").read_bytes())
+    if not args.dir.is_dir():
+        print(f"Erreur : dossier introuvable : {args.dir}", file=sys.stderr)
+        return 1
+    try:
+        names = build_name_resolver(args.dir)
+        items = parse_items((args.dir / "item_config_0.04b.cfg.bin").read_bytes())
+        combines = parse_combines((args.dir / "combine_config.cfg.bin").read_bytes())
+    except FileNotFoundError as exc:
+        print(f"Erreur : fichier requis introuvable : {exc.filename}", file=sys.stderr)
+        return 1
 
     if args.summary or not (args.fusions or args.shops):
         cats = Counter(it.category for it in items)

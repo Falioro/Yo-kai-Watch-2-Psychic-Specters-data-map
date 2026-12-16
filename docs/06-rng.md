@@ -48,8 +48,15 @@ instances dédiées) :
 - **`0x0061DF98`** (`19` appelants `BL`) : `float Xorshift128::next_float(float scale)`
   (avancement Xorshift128, masque 24 bits `bic r0, r1, #0xFF000000`, conversion
   `float32`, multiplication par `[0x0061DFD8]` = `0x33800001` ≈ `2^-24` puis `scale`).
-- Le lien exact entre ces instances Xorshift128 et la section Bingo-kai de la
-  sauvegarde est `[à confirmer]` (Phase 5 sur sauvegarde réelle).
+- **Persistance dans la sauvegarde (prouvé par Ghidra C `FUN_0040b81c` et `FUN_003b0dbc`) :**
+  - Les états Xorshift128 (`4 × u32`) du **Bingo-kai** sont stockés dans la
+    **section `0x0E`** de `game1.yw` (`*(*(0x0081524C) + 0x10)`), aux slots
+    `pool_index - 1` (ou `0x3C` = `60` pour le Bingo-kai Oni), lus via
+    `0x006496A0` et sauvegardés via `0x004742A8` (voir [07-bingo-kai.md](07-bingo-kai.md)).
+  - Deux instances locales `Xorshift128` (`0x0061DF24` + `0x0061DFDC`) servent
+    également au mélange Fisher-Yates anti-falsification des 15 sections de
+    `game1.yw` dans `FUN_003b0dbc` (`0x003B0DBC`, graines = `CRC32` des
+    sections `0x01` et `0x07`).
 
 ## 2. LCG global — `0x001751A4`
 

@@ -52,5 +52,7 @@ Preuve dans `.code` (Rizin `pd @ 0x0040F070` et `pd @ 0x0040F0D0`, pools
   - `0x0040F918` : `0x3F800000` = **`1.0f`**
   - `0x0040F91C` : `0x000003E7` = **`999`** (plafond des stats)
   - `0x0040F920` : `0x3C272F05` = **`1 / 98.0f`** (`0.01020408`, interpolation `(Lv - 1) / 98.0f` entre `Lv.1` et `Lv.99`).
-- `[à confirmer]` Décompilation C complète de la répartition des `10` points
-  aléatoires + bonus de tribu cachés à l'obtention.
+- **Formule exacte des 5 stats prouvée par Ghidra C (`FUN_0040f7ec`, `0x0040F7EC .. 0x0040F90C`) :**
+  pour chaque stat $i \in \{\text{PV, FOR, ESP, DÉF, VIT}\}$ avec `Base1 = chara_param+0x08[i]`, `Base99 = chara_param+0x12[i]`, et les 3 tableaux signés (`s8[5]`) `iv1` (`param_4`), `iv2` (`param_5`), `flat` (`param_6`) :
+  $$\text{Stat}_i = \operatorname{clamp}\!\left(\left\lfloor \text{Base1}_i + (\text{iv1}_i + \text{Base99}_i - \text{Base1}_i) \cdot \frac{\text{Lv} - 1}{98} + \text{iv2}_i \cdot \left(1 + \frac{\text{Lv}}{198}\right) + \text{flat}_i \right\rfloor,\; 1,\; 999\right)$$
+  (constantes exactes `@0x0040F914..0x0040F920` : `1/198.0f`, `1.0f`, `999`, `1/98.0f`).

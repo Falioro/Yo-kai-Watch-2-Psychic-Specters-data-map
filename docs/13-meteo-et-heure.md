@@ -8,8 +8,15 @@
   `0x005F6EF4`).
 - **Accesseurs météo exposés aux scripts (`.ro`) :** `GetDetailWeatherNow`
   (`@0x00804344`) et `GetWeatherNow` (`@0x00804358`).
-- `[à confirmer]` Décompilation complète de la boucle de changement d'heure
-  (`06:00`–`05:59`) et du contrôle anti-triche RTC dans `head.yw`.
+- **Accesseurs heure / tranche horaire prouvés (Ghidra C + Rizin) :**
+  - **`0x0040E594(mode)`** (`FUN_0040e594`) : lit le temps de jeu interne (`0x003AF3BC`, avec surcharges `0x003AF68C` / `0x003AF6C0`) et retourne :
+    - `mode == 0` : heure (`0..23`) ;
+    - `mode == 1` : minute (`0..59`) ;
+    - `mode == 2` : seconde (`0..59`) ;
+    - `mode == 3` : drapeau jour/nuit — **`0` (Jour)** si `(hour - 6) < 12` (`06:00–17:59`), sinon **`3` (Nuit)** (`18:00–05:59`).
+  - **`0x005E2E24(hour)`** (appelé par `GetTimeHour @ 0x004BE104`) : découpe les 24 h en **4 tranches** à partir de `06:00` : `0` (`06:00–07:59` matin), `1` (`08:00–15:59` jour), `2` (`16:00–17:59` soir), `3` (`18:00–05:59` nuit).
+  - **`0x0040E254()`** (`GetDetailWeatherNow @ 0x004BE6C0`) : retourne l'octet météo courant à `+0x434` du gestionnaire météo.
+  - **`0x005AAF78`** (`0x005ABE3C..0x005ABE60`) : boucle principale de mise à jour horloge / météo (appelle `0x0040E254`, `0x00410C48`, puis teste le changement de météo).
 
 ---
 
@@ -65,4 +72,11 @@ script menu `seq/orgetime_menu.xq` (`@0x00807554`).
 chacune possède son couple `*_orge_time.cfg.bin` (`25` à `48` `ORGE_CONFIG` ×
 `28` o) et `*_orge_item.cfg.bin` (`3 296` à `4 240` o).
 
-- `[à confirmer]` Adresse `.code` exacte du compte à rebours caché (`36 s`–`90 min`) et du multiplicateur `×4` sous la pluie.
+### Compte à rebours caché de l'Heure de la Terreur & multiplicateur `×4` sous la pluie (prouvés)
+
+- **Stockage en sauvegarde (`section 0x02`) :** `*(*(0x0081520C) + 0x10) + 0x10`, lu via **`0x003AF3EC`** et écrit via **`0x003AF44C`**.
+- **Tirage aléatoire initial (`0x005B0A38 .. 0x005B0A58`) :**
+  $$\text{frames} = \left\lfloor 2160.0 + \operatorname{rand\_float}(1.0) \times 321840.0 \right\rfloor \in [2\,160,\; 324\,000]$$
+  (constantes IEEE-754 `@0x005B0C6C..0x005B0C74` : `1.0f`, `321840.0f`, `2160.0f`). À 60 images/s, `2 160 / 60 =` **`36 s`** et `324 000 / 60 = 5 400 s =` **`90 min`** exactement.
+- **Décrément & multiplicateur `×4` sous la pluie (`0x005AC040 .. 0x005AC088`) :**
+  si l'état météo vaut **`3` (pluie)** (`cmp r0, #3 @ 0x005AC044`), le jeu charge **`4.0f`** (`0x40800000` `@0x005AC148`), multiplie `dt * s16` (`vmul.f32 @ 0x005AC064`) et décrémente le compteur via **`0x00411D5C`** ; lorsque le compteur passe de `> 0` à `0` (`@0x005AC078..0x005AC088`), l'Heure de la Terreur se déclenche (`0x005AC0C4..0x005AC0D0`).

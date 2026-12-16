@@ -304,6 +304,121 @@
       "tags": {
         "TEXT_INFO": { "count": 753, "fields": 4, "stride": 24 }
       }
+    },
+    {
+      "file": "gym_config_0.03d.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/gym/gym_config_0.03d.cfg.bin",
+      "size": 13904,
+      "nodes": 492,
+      "string_table_offset": 8352,
+      "encoding": "utf-8",
+      "tags": {
+        "GYM_TOURNAMENT_INFO": { "count": 8, "fields": 10, "stride": 48 },
+        "GYM_BOSS_RUSH_INFO": { "count": 7, "fields": 8, "stride": 40 },
+        "GYM_BOSS_SINGLE_INFO": { "count": 37, "fields": 8, "stride": 40 },
+        "GYM_MISSION_BATTLE_INFO": { "count": 20, "fields": 7, "stride": 36 },
+        "GYM_TRAINING_COURSE_INFO": { "count": 4, "fields": 3, "stride": 20 },
+        "GYM_PARAM_INFO": { "count": 6, "fields": 2, "stride": 16 }
+      }
+    },
+    {
+      "file": "lottery_config_0.02.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/lottery/lottery_config_0.02.cfg.bin",
+      "size": 4496,
+      "nodes": 186,
+      "string_table_offset": 4160,
+      "encoding": "utf-8",
+      "tags": {
+        "LOTTERY_INFO": { "count": 4, "fields": 1, "stride": 12 },
+        "LOTTERY_INFO_RANK": { "count": 16, "fields": 1, "stride": 12 },
+        "LOTTERY_INFO_RANK_PRIZE": { "count": 124, "fields": 5, "stride": 28 }
+      }
+    },
+    {
+      "file": "scratch_config_0.03.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/scratch/scratch_config_0.03.cfg.bin",
+      "size": 8752,
+      "nodes": 576,
+      "string_table_offset": 7680,
+      "encoding": "utf-8",
+      "tags": {
+        "SCRATCH_INFO": { "count": 12, "fields": 1, "stride": 12 },
+        "SCRATCH_INFO_RANK": { "count": 72, "fields": 1, "stride": 12 },
+        "SCRATCH_INFO_RANK_PRIZE": { "count": 180, "fields": 2, "stride": 16 },
+        "SCRATCH_RATE_DATA": { "count": 84, "fields": 2, "stride": 16 }
+      }
+    },
+    {
+      "file": "train_config_0.03c.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/train/train_config_0.03c.cfg.bin",
+      "size": 14736,
+      "nodes": 368,
+      "string_table_offset": 12192,
+      "encoding": "utf-8",
+      "tags": {
+        "TRAIN_DATA": { "count": 70, "fields": 11, "stride": 52 },
+        "TRAIN_STATION": { "count": 26, "fields": 19, "stride": 88 },
+        "TRAIN_STATION_TRAIN": { "count": 130, "fields": 1, "stride": 12 },
+        "TRAIN_EVENT_DATA": { "count": 77, "fields": 11, "stride": 52 }
+      }
+    },
+    {
+      "file": "wanted_config_EU_0.03a.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/quest/wanted_config_EU_0.03a.cfg.bin",
+      "size": 4480,
+      "nodes": 154,
+      "string_table_offset": 4016,
+      "encoding": "utf-8",
+      "tags": {
+        "WANTED_INFO": { "count": 52, "fields": 9, "stride": 44 },
+        "WANTED_MAP": { "count": 5, "fields": 2, "stride": 16 },
+        "WANTED_MAP_ACT": { "count": 30, "fields": 4, "stride": 24 },
+        "WANTED_BONUS_ITEM": { "count": 39, "fields": 2, "stride": 16 }
+      }
+    },
+    {
+      "file": "trophy_config_0.03g.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/sys/trophy_config_0.03g.cfg.bin",
+      "size": 5536,
+      "nodes": 82,
+      "string_table_offset": 2608,
+      "encoding": "utf-8",
+      "tags": {
+        "TROPHY_INFO": { "count": 80, "fields": 6, "stride": 32 }
+      }
+    },
+    {
+      "file": "qr_config_0.04b.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/qr/qr_config_0.04b.cfg.bin",
+      "size": 11888,
+      "nodes": 583,
+      "string_table_offset": 11536,
+      "encoding": "utf-8",
+      "tags": {
+        "QR2_INFO": { "count": 441, "fields": 3, "stride": 20 },
+        "QR2_RAND_INFO": { "count": 8, "fields": 2, "stride": 16 },
+        "QR1_INFO": { "count": 118, "fields": 3, "stride": 20 },
+        "QR1_RAND_INFO": { "count": 8, "fields": 2, "stride": 16 }
+      }
+    },
+    {
+      "file": "password_config_0.01b.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/password/password_config_0.01b.cfg.bin",
+      "size": 6288,
+      "nodes": 172,
+      "string_table_offset": 6160,
+      "encoding": "utf-8",
+      "tags": {
+        "PASSWORD_INFO": { "count": 170, "fields": 7, "stride": 36 }
+      }
     }
   ]
 }

@@ -225,3 +225,69 @@ def check_tree(buf: bytes, count: int, stride: int, base: int = FIRST_ENTRY) -> 
         raise CfgBinError(
             f"marqueur 0x{TREE_SEPARATOR:08X} attendu à 0x{marker_at:X}, lu 0x{marker:08X}"
         )
+
+
+def node_values(
+    buf: bytes, offset: int, fields: int, strings: dict[int, str] | None = None
+) -> list[int | float | str]:
+    """Décode les valeurs typées (`String`, `Int`, `Float`) d'un nœud CfgBin."""
+    types = node_field_types(buf, offset, fields)
+    voff = node_values_offset(offset, fields)
+    out: list[int | float | str] = []
+    for idx, ftype in enumerate(types):
+        pos = voff + 4 * idx
+        if ftype == 0:
+            so = i32(buf, pos)
+            out.append(strings.get(so, f"str@{so}") if strings is not None else so)
+        elif ftype == 2:
+            out.append(f32(buf, pos))
+        else:
+            out.append(i32(buf, pos))
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(
+        description="Inspecte un fichier CfgBin T2b (en-tête, balises et nœuds)."
+    )
+    parser.add_argument("path", help="fichier .cfg.bin à inspecter")
+    parser.add_argument("--tags", action="store_true", help="lister les balises et leurs effectifs")
+    parser.add_argument("--dump", type=int, default=0, metavar="N", help="afficher les N premiers nœuds")
+    args = parser.parse_args(argv)
+
+    try:
+        with open(args.path, "rb") as fh:
+            buf = fh.read()
+    except OSError as exc:
+        print(f"Erreur : {exc}", file=sys.stderr)
+        return 1
+
+    hdr = parse_header(buf)
+    keys = read_key_table(buf)
+    strings = read_string_table(buf)
+    print(
+        f"{args.path} : {len(buf)} o, {hdr.nodes} nœuds, "
+        f"strings@0x{hdr.string_table_offset:X} ({len(strings)}), "
+        f"enc={footer_encoding(buf)}, t2b={has_footer(buf)}"
+    )
+    if args.tags or args.dump == 0:
+        counts: dict[str, int] = {}
+        for _, crc, _ in walk_nodes(buf):
+            tag = keys.get(crc, f"0x{crc:08X}")
+            counts[tag] = counts.get(tag, 0) + 1
+        for tag, cnt in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:25]:
+            print(f"  {tag}: {cnt}")
+    if args.dump > 0:
+        for idx, (off, crc, nf) in enumerate(walk_nodes(buf)):
+            if idx >= args.dump:
+                break
+            tag = keys.get(crc, f"0x{crc:08X}")
+            print(f"  [{idx:4d}] @0x{off:04X} {tag} {node_values(buf, off, nf, strings)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

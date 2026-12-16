@@ -37,5 +37,8 @@ dans Yo-kai Watch 2 ajoute une **couche externe AES-128-CCM** (`0x0070D2CC`) :
 - `@0x0010..` : charge utile protégée par AES-128-CCM par-dessus le format de
   sections interne (aucune clé propriétaire n'est stockée dans ce dépôt, voir
   [LEGAL.md](../LEGAL.md)).
-- `[à confirmer]` Arbre complet des sections internes (`0x01`, `0x07`, `0x0E`,
-  etc.) de `game1.yw` après déchiffrement externe / diff avant-après action.
+- **Arbre complet des sections internes prouvé par décompilation Ghidra C (`FUN_003af874`, `FUN_003b0dbc`, `FUN_003b26ec`) :**
+  - Section racine **`0xF1`** (`0xFFFE`..`0xFEFF`, taille max `0x12000` o) contenant deux sous-sections :
+    - **`0xF2`** (`0x168` octets, en-tête de slot avec version `u16 == 4` `@0x003AFAB0`) ;
+    - **`0xF3`** (corps principal) regroupant **15 sections** (`0x01`, `0x02`, `0x03`, `0x07`, `0x08`, `0x0B`, `0x0C`, `0x0D`, `0x0E`, `0x0F`, `0x10`, `0x11`, `0x12`, `0x14`, `0x15`), chacune liée à son singleton RAM (`0x003B1378..0x003B13B0` → `0x008151F4..0x00815284`, dont **`0x02` = `0x0081520C`** portant le compte à rebours Heure de la Terreur à `+0x10`, et **`0x0E` = `0x0081524C`** portant les slots Xorshift128 du Bingo-kai).
+  - **Anti-falsification par mélange Fisher-Yates (`0x003B1230..0x003B1310`) :** l'ordre de base des 15 sections (`@0x003B13B4` : `[0x01, 0x03, 0x0B, 0x0F, 0x10, 0x11, 0x02, 0x07, 0x08, 0x0C, 0x0D, 0x0E, 0x12, 0x14, 0x15]`) subit **deux mélanges Fisher-Yates** via `Xorshift128` (`0x0061DF24` + `0x0061DFDC`) : indices `1..6` mélangés avec `CRC32(section 0x01)` (`0x001677B4`), et indices `8..14` mélangés avec `CRC32(section 0x07)`. Si l'ordre des 15 sections lues dans `0xF3` ne correspond pas exactement à cet ordre attendu, `FUN_003b0dbc` rejette la sauvegarde (`return 0`).

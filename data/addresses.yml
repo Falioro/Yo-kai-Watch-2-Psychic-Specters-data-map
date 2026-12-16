@@ -61,6 +61,9 @@ save:
   aes_sbox_ro:
     addr: 0x0070D2CC
     proof: "S-box AES-128 standard (63 7C 77 7B F2 6B 6F C5), pools 0x006B8158 & 0x006B8764"
+  parse_f3_sections:
+    addr: 0x003B0DBC
+    proof: "Ghidra C : lit les 15 sections de 0xF3 (singletons 0x003B1378..0x003B13B0) et vérifie le double mélange Fisher-Yates (CRC32 sec 0x01 et 0x07) sur l'ordre de base 0x003B13B4"
 
 helpers:
   aeabi_uidivmod:
@@ -88,9 +91,9 @@ exp_and_souls:
   chara_param_singleton:
     addr: 0x008156D8
     proof: "Chargé dans exp_level_calc (@0x0040F0F4) et stat_calc (@0x0040F910)"
-  stat_calc_end:
-    addr: 0x0040F8E0
-    proof: "5x strh [r4+0..8], pool @0x0040F910..0x0040F920 : 1/198 (0x3BA57EB5), 1.0, 999 (0x3E7), 1/98 (0x3C272F05)"
+  stat_calc_fn:
+    addr: 0x0040F7EC
+    proof: "Ghidra C : Base1 + (iv1 + Base99 - Base1)*(Lv-1)/98 + iv2*(1 + Lv/198) + flat, clamp(1, 999), pools @0x0040F910..0x0040F920"
 
 battle:
   rng_channel_range:
@@ -135,9 +138,41 @@ clock_and_weather:
   clock_singleton_data:
     addr: 0x0082C748
     proof: "Chargé à 0x005F6EF4 à côté du calcul journalier 86400 s (0x15180 @ 0x005F6EE8)"
+  get_time_component:
+    addr: 0x0040E594
+    proof: "Ghidra C : mode 0=heure, 1=min, 2=sec, 3=jour(0: 06h-17h59)/nuit(3: 18h-05h59)"
+  hour_to_time_band:
+    addr: 0x005E2E24
+    proof: "Rizin pd @ 0x005E2E24 : 0=[6..7], 1=[8..15], 2=[16..17], 3=[18..5]"
+  get_detail_weather:
+    addr: 0x0040E254
+    proof: "Ghidra C : retourne *(u8*)(*(*piRam0040e280 + 0x10) + 0x434)"
   orge_time_rtti_ro:
     addr: 0x007F1B0D
     proof: "RTTI N2yw15ywCLoopOrgeTimeE dans .ro"
+  oni_countdown_get:
+    addr: 0x003AF3EC
+    proof: "Rizin pd @ 0x003AF3EC : lit *(*(0x0081520C)+0x10)+0x10 (section sauvegarde 0x02)"
+  oni_countdown_set:
+    addr: 0x003AF44C
+    proof: "Appelé par 0x005B0A58 avec 2160.0f + rand*321840.0f (36 s .. 90 min @0x005B0C6C..0x005B0C74)"
+  oni_countdown_tick_rain_x4:
+    addr: 0x005AC040
+    proof: "Rizin pd @ 0x005AC040..0x005AC088 : cmp weather,#3 -> vldreq 4.0f (@0x005AC148), vmul dt*4.0f, BL 0x00411D5C"
+
+xq32_vm:
+  native_api_table_data:
+    addr: 0x00817504
+    count: 94
+    proof: "94 entrées de 12 o (fn_ptr, name_ptr, 0) jusqu'à 0x0081796C (GetTimeNow, GetWeatherNow, Random, ...)"
+  engine_opcode_table:
+    addr: 0x00683C70
+    count: 14
+    proof: "14 entrées de 8 o (handler, opcode) jusqu'à 0x00683CE0 (cmd_2110 -> 0x001BA138)"
+  game_opcode_table:
+    addr: 0x00681474
+    count: 7
+    proof: "7 entrées de 12 o (opcode, bss_slot, handler) jusqu'à 0x006814C8 (cmd_16512 -> 0x0051C65C)"
 
 capsule_crank:
   loop_capsule_vtable:
