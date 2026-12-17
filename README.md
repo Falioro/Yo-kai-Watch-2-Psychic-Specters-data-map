@@ -62,6 +62,7 @@ saves, or encryption keys are stored in this repository (see
 | `tools/yw_save.py` | Decrypt / encrypt `YWCipher` streams (`head.yw`, `ODD_PRIMES @ 0x0070865A`) |
 | `tools/capsule.py` | List the 8 Crank-a-kai machines, 68 coins, and probabilities across all 142 pools |
 | `tools/crank_predict.py` | Predict upcoming Crank-a-kai draws (prize + capsule color, proved via `0x0040B81C`) |
+| `tools/azahar_crank.py` | Read all 64 Xorshift128 slots live from Azahar (GDB stub `-g 24689`) and predict your real upcoming draws |
 | `tools/items.py` | Inspect the `1,054` items, `99` fusions, and `91` shops (`710` listings) |
 | `tools/quests.py` | List/filter the `147` quests (`786` phases) and localized `quest_text_fr` strings |
 | `tools/activities.py` | Inspect Sports Club/Gym, Lottery, Scratch-offs, Trains, Yo-kai Criminals, Trophies, QR Codes, and Passwords |

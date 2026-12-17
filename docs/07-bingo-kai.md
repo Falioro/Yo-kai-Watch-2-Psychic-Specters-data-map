@@ -62,4 +62,8 @@ python tools/capsule.py --dir C:\chemin\vers\extracted --pool 0x4742B5C2
 # Prédire les 10 prochains tirages à partir d'un état Xorshift128 (x y z w)
 python tools/crank_predict.py --dir C:\chemin\vers\extracted `
     --pool 0x4742B5C2 --state 0x6C078966 0xDD5254A5 0xB9523B81 0x03DF95B3 --count 10
+
+# Prédire en direct depuis Azahar (stub GDB -g 24689, partie chargée)
+python tools/azahar_crank.py --dir C:\chemin\vers\extracted --machine 0 --count 5
+python tools/azahar_crank.py --dir C:\chemin\vers\extracted --coin "5 étoiles" --oni --count 10
 ```
