@@ -84,6 +84,8 @@ class GdbRspClient:
             raise GdbRspError(
                 f"Impossible de se connecter au stub GDB d'Azahar ({self.host}:{self.port}) : {exc}"
             ) from exc
+        # Handshake '?' requis par Azahar pour lier le contexte mémoire du processus actif
+        self.command("?")
 
     def _recv_byte(self) -> int:
         assert self._sock is not None
@@ -148,8 +150,8 @@ class GdbRspClient:
     def close(self) -> None:
         if self._sock is not None:
             try:
-                # Détache proprement pour reprendre l'émulation dans Azahar
-                self._sock.sendall(_encode_packet("D"))
+                # Reprend l'émulation puis détache proprement dans Azahar
+                self._sock.sendall(_encode_packet("c"))
             except OSError:
                 pass
             try:

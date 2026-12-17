@@ -52,12 +52,14 @@ class _MockGdbServer:
                     payload = buf[s + 1 : e].decode("ascii")
                     buf = buf[e + 3 :]
                     conn.sendall(b"+")
-                    if payload.startswith("m"):
+                    if payload == "?":
+                        conn.sendall(azahar_crank._encode_packet("T05"))
+                    elif payload.startswith("m"):
                         addr_s, size_s = payload[1:].split(",")
                         raw = self._read_slice(int(addr_s, 16), int(size_s, 16))
                         rep = raw.hex() if raw is not None else "E01"
                         conn.sendall(azahar_crank._encode_packet(rep))
-                    elif payload == "D":
+                    elif payload in ("c", "D"):
                         try:
                             conn.sendall(azahar_crank._encode_packet("OK"))
                         except OSError:
