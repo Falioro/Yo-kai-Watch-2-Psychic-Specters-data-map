@@ -50,6 +50,12 @@ Décompilé avec Ghidra headless (`N2yw14ywCLoopCapsuleE @ 0x007F1A9B`, vtable
 
 👉 **Tous les Bingo-kai (les 8 machines à pièces + le Bingo-kai Oni) sont donc 100 % prédictibles** dès que l'état Xorshift128 du slot est lu (en RAM via Azahar + GDB ou depuis la sauvegarde déchiffrée).
 
+## Tables complémentaires (`capsule_config_0.03.cfg.bin`)
+
+- **Effets de tirage (`CPSL_LOT_EFF_INFO`, `@0x190C4..0x1916C`) :** 3 niveaux (`2`, `3`, `4`) avec probabilités `1 % / 99 %`, `10 % / 90 %` et `30 % / 70 %` (`CPSL_LOT_EFF_INFO_DATA`, `6` entrées).
+- **Paliers Bingo-kai Oni (`CPSL_ORGE_CALC_INFO`, `@0x19198..0x19360`) :** 5 profils de calcul de rang (`1..5`) à partir des Orbes Oni, chacun composé de `4` couples `(multiplicateur, seuil)` dans `CPSL_ORGE_CALC_INFO_DATA` (`20` entrées ; ex. profil 1 `@0x191B0..0x191E0` : `[15, 0]`, `[5.5, 2]`, `[2.5, 3]`, `[1, 10]`).
+- **Garantie pièces régionales (*Traveler's Coins*) :** `FUN_0040b81c` incrémente/met à jour le compteur associé à `CAPSULE_RATE_INFO_DATA.field[2]` via `0x00413F58` (garantie au 15ᵉ tirage sans le Yo-kai régional).
+
 ## Exemple d'usage
 
 ```powershell
