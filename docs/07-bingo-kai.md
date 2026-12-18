@@ -58,6 +58,32 @@ Décompilé avec Ghidra headless (`N2yw14ywCLoopCapsuleE @ 0x007F1A9B`, vtable
 - **Paliers Bingo-kai Oni (`CPSL_ORGE_CALC_INFO`, `@0x19198..0x19360`) :** 5 profils de calcul de rang (`1..5`) à partir des Orbes Oni, chacun composé de `4` couples `(multiplicateur, seuil)` dans `CPSL_ORGE_CALC_INFO_DATA` (`20` entrées ; ex. profil 1 `@0x191B0..0x191E0` : `[15, 0]`, `[5.5, 2]`, `[2.5, 3]`, `[1, 10]`).
 - **Garantie pièces régionales (*Traveler's Coins*) :** `FUN_0040b81c` incrémente/met à jour le compteur associé à `CAPSULE_RATE_INFO_DATA.field[2]` via `0x00413F58` (garantie au 15ᵉ tirage sans le Yo-kai régional).
 
+## Les 19 machines Bingo-kai Oni & Blasters (`95` pools × `5` rangs, `@0x0C27C..0x179AC`)
+
+Tous les `95` pools ci-dessous ont `pool_index == 0` et partagent le slot Xorshift128 **`0x3C` (`60`)** :
+
+| # | Offset | Machine Oni / Blasters | Plage `pool_id` (rangs `1..5`) |
+|---:|---|---|---|
+| `0` | `0x0C27C` | Après Heure de la Terreur | `0xF6FEA97B .. 0xF1936D62` |
+| `1` | `0x0C918` | Blasters — Parcours 1 | `0x2F478EA3 .. 0x282A4ABA` |
+| `2` | `0x0CF24` | Blasters — Parcours 2 | `0x2E85E494 .. 0x29E8208D` |
+| `3` | `0x0D548` | Blasters — Parcours 3 | `0x2CC35ACD .. 0x2BAE9ED4` |
+| `4` | `0x0DBE4` | Blasters — Parcours 4 | `0x2D0130FA .. 0x2A6CF4E3` |
+| `5` | `0x0E2C8` | Gourmet (nourriture) | `0x1B07FBBF .. 0x1C6A3FA6` |
+| `6` | `0x0F114` | Savvy (EXPorbes) | `0x194145E6 .. 0x1E2C81FF` |
+| `7` | `0x0F300` | Shinies (poupées / équipements) | `0x18832FD1 .. 0x1FEEEBC8` |
+| `8` | `0x1002C` | Vitality (insectes / poissons) | `0x1DCC3954 .. 0x1AA1FD4D` |
+| `9` | `0x12978` | Enigma (Ogralos) | `0x1C0E5363 .. 0x1B63977A` |
+| `10` | `0x131AC` | Tentacle (McKraken) | `0x1E48ED3A .. 0x19252923` |
+| `11` | `0x139F8` | Pound (Demuncher) | `0x1F8A870D .. 0x18E74314` |
+| `12` | `0x14244` | Iron (Orqanos) | `0x14D6C030 .. 0x13BB0429` |
+| `13` | `0x14A78` | Gloom (Lady Perpétua) | `0x1514AA07 .. 0x12796E1E` |
+| `14` | `0x15264` | Tragedy (Potofeu) | `0xA279F6ED .. 0xA51432F4` |
+| `15` | `0x15A98` | Flame (Rubeus J) | `0xA3BB9CDA .. 0xA4D658C3` |
+| `16` | `0x1629C` | Swirl (Hardy Hound) | `0xA1FD2283 .. 0xA690E69A` |
+| `17` | `0x16A40` | Ultimate (Hinozall) | `0xA03F48B4 .. 0xA7528CAD` |
+| `18` | `0x179AC` | Destiny Dispenser (Triple Boss Rush) | `0x1AC59188 .. 0x1DA85591` |
+
 ## Exemple d'usage
 
 ```powershell

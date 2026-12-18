@@ -57,6 +57,28 @@ MACHINE_LABELS: dict[int, str] = {
     0x69A7A7A9: "Bingo-kai gagnant (Gera Gera)",
 }
 
+ONI_MACHINE_NAMES: tuple[str, ...] = (
+    "Après Heure de la Terreur",
+    "Blasters — Parcours 1",
+    "Blasters — Parcours 2",
+    "Blasters — Parcours 3",
+    "Blasters — Parcours 4",
+    "Gourmet (nourriture)",
+    "Savvy (EXPorbes)",
+    "Shinies (poupées/équipements)",
+    "Vitality (insectes/poissons)",
+    "Enigma (Ogralos)",
+    "Tentacle (McKraken)",
+    "Pound (Demuncher)",
+    "Iron (Orqanos)",
+    "Gloom (Lady Perpétua)",
+    "Tragedy (Potofeu)",
+    "Flame (Rubeus J)",
+    "Swirl (Hardy Hound)",
+    "Ultimate (Hinozall)",
+    "Destiny Dispenser (Triple Boss Rush)",
+)
+
 
 class GdbRspError(RuntimeError):
     """Erreur de communication ou de lecture mémoire GDB RSP."""
@@ -220,6 +242,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--coin", default=None, help="filtrer les pièces par sous-chaîne de nom (ex. 'rouge', '5 étoiles')")
     parser.add_argument("--pool", default=None, help="prédire un pool précis par ID hex (ex. 0x4742B5C2)")
     parser.add_argument("--oni", action="store_true", help="afficher les tirages du Bingo-kai Oni (slot 60 / 0x3C)")
+    parser.add_argument("--oni-machine", type=int, default=None, help="index de machine Oni/Blasters (0..18, ex. 0=Terror Time, 17=Ultimate)")
     parser.add_argument("--dump-slots", action="store_true", help="afficher les états bruts Xorshift128 des slots non nuls")
     parser.add_argument("--count", type=int, default=5, help="nombre de tirages à prédire par pièce (défaut: 5)")
     args = parser.parse_args(argv)
@@ -267,6 +290,25 @@ def main(argv: list[str] | None = None) -> int:
     except FileNotFoundError as exc:
         print(f"Erreur : fichier requis introuvable : {exc.filename}", file=sys.stderr)
         return 1
+
+    if args.oni_machine is not None:
+        if not (0 <= args.oni_machine < len(ONI_MACHINE_NAMES)):
+            print(f"Erreur : --oni-machine invalide ({args.oni_machine}, 0..{len(ONI_MACHINE_NAMES) - 1})", file=sys.stderr)
+            return 1
+        used_ids = {c.pool_id for m in machines for c in m.coins}
+        oni_pools = sorted((p for pid, p in pools.items() if pid not in used_ids), key=lambda p: p.offset)
+        grp = oni_pools[args.oni_machine * 5 : args.oni_machine * 5 + 5]
+        oni_st = slots[ONI_SLOT_INDEX]
+        print(f"\n=== Machine Oni #{args.oni_machine} : {ONI_MACHINE_NAMES[args.oni_machine]} (slot 60 / 0x3C) ===")
+        for tier_idx, pool in enumerate(grp, start=1):
+            draws = predict_pool(pool, items, oni_st, count=args.count)
+            summary = " | ".join(
+                f"#{d.step} [{CAPSULE_COLORS[d.color_index] if 0 <= d.color_index < len(CAPSULE_COLORS) else '-'}] "
+                f"{names.get(d.reward_id, f'0x{d.reward_id:08X}')}"
+                for d in draws
+            )
+            print(f"  Rang {tier_idx} (pool 0x{pool.pool_id:08X}) -> {summary}")
+        return 0
 
     if args.pool is not None:
         pid = int(args.pool, 0)
