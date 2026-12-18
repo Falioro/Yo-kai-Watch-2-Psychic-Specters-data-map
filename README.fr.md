@@ -65,6 +65,7 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | `tools/capsule.py` | Lister les 8 machines Bingo-kai, leurs 68 pièces et les probabilités des 142 tables |
 | `tools/crank_predict.py` | Prédire les prochains tirages Bingo-kai (lot + couleur de capsule, prouvé via `0x0040B81C`) |
 | `tools/azahar_crank.py` | Lire les 64 slots Xorshift128 en direct dans Azahar (stub GDB `-g 24689`) et prédire ses vrais prochains tirages |
+| `tools/azahar_inventory.py` | Lire l'inventaire en direct dans Azahar (`0x00815204`) et éditer/donner (`--give`) n'importe quel objet (à vos risques et périls) |
 | `tools/items.py` | Inspecter les `1 054` objets, `99` fusions et `91` boutiques (`710` articles) |
 | `tools/quests.py` | Lister/filtrer les `147` quêtes (`786` phases) et textes `quest_text_fr` |
 | `tools/activities.py` | Inspecter Club de Sport, Loterie, Grattage, Trains, Criminels, Trophées, QR et Mots de passe |
