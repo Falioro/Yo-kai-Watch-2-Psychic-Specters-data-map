@@ -32,8 +32,10 @@ fichiers `.cfg.bin` dans `yw2_a.fa` (`data/res/capsule/`), vérifiés par
   (vérifié par `tests/test_capsule.py`).
 - **Poids de capsule (`CAPSULE_ITEM_INFO`, `600` entrées × `52` o) :**
   `sum(fields[6..10])` vaut exactement `100` (`402` entrées) ou `0` (`198` entrées).
-- **Tables de tirage (`CAPSULE_RATE_INFO`, `142` tables) :** `113` tables ont
-  une somme de poids égale à `100`, `24` tables à `200`.
+- **Tables de tirage (`CAPSULE_RATE_INFO`, `142` tables) :**
+  - **`47`** pools uniques utilisés par les `8` machines à pièces (`68` associations, dont `PlayCoins(10)` qui pointe vers le même pool `0xFFFED2A7` au Présent et au Passé dans la version EU) ;
+  - **`95`** pools restants = **`19` machines Bingo-kai Oni / Blasters** (`1` Heure de la Terreur + `4` parcours Blasters + `14` stages Boss) × **`5` rangs de prix (`1..5`)** (`47 + 95 = 142`, **100 % des pools expliqués**). Tous les `95` pools Oni/Blasters ont **`pool_index == 0`** → ils partagent tous le slot Xorshift128 **`0x3C` (`60`)**.
+  - Sommes de poids : `113` tables à `100`, `24` tables à `200`.
 
 ## Algorithme de tirage prouvé dans `.code` (`ywCLoopCapsule`, `FUN_0040b81c`)
 
