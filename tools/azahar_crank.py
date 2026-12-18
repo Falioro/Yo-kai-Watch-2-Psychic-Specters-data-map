@@ -46,6 +46,17 @@ CAPSULE_SLOT_COUNT = 64
 ONI_SLOT_INDEX = 0x3C
 ONI_ROLL_BOUND = 10000
 
+MACHINE_LABELS: dict[int, str] = {
+    0x63CB0BBA: "Mont Sylvestre — Présent",
+    0x752F5D3C: "Mont Sylvestre — Passé",
+    0x1176EE41: "Voie du mystère — Mystère",
+    0x887FBFFB: "Voie du mystère — Sanglier",
+    0xFF788F6D: "Voie du mystère — Cerf",
+    0x611C1ACE: "Voie du mystère — Papillon",
+    0x725F372A: "Machine Pile ou passe",
+    0x69A7A7A9: "Bingo-kai gagnant (Gera Gera)",
+}
+
 
 class GdbRspError(RuntimeError):
     """Erreur de communication ou de lecture mémoire GDB RSP."""
@@ -282,9 +293,14 @@ def main(argv: list[str] | None = None) -> int:
     coin_filter = args.coin.lower() if args.coin else None
     for m_idx, machine in enumerate(selected):
         real_idx = m_idx if args.all_machines else args.machine
-        print(f"\n=== Machine #{real_idx} (id=0x{machine.machine_id:08X}, {len(machine.coins)} pièces) ===")
+        mlabel = MACHINE_LABELS.get(machine.machine_id, f"0x{machine.machine_id:08X}")
+        print(f"\n=== Machine #{real_idx} : {mlabel} (id=0x{machine.machine_id:08X}, {len(machine.coins)} pièces) ===")
         for coin in machine.coins:
-            cname = names.get(coin.coin_item_id, f"0x{coin.coin_item_id:08X}")
+            cname = (
+                f"Pièces de jeu ({coin.play_coins})"
+                if coin.coin_item_id == 0
+                else names.get(coin.coin_item_id, f"0x{coin.coin_item_id:08X}")
+            )
             if coin_filter and coin_filter not in cname.lower():
                 continue
             pool = pools.get(coin.pool_id)
