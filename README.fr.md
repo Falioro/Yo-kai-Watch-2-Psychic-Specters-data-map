@@ -43,6 +43,10 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | 15 | [Activités & Codes](docs/15-activites-et-codes.md) | Club de Sport (`37` boss, `7` Boss Rush, `8` tournois), Loterie, Grattage, Trains (`26` gares), Criminels (`52` sem.), `80` Trophées, QR (`559`), Mots de passe (`170`) | ✅ |
 | 16 | [Objets, Fusions & Boutiques](docs/16-objets-fusions-boutiques.md) | `item_config` (`1 054` objets), `combine_config` (`99` fusions), `91` boutiques (`710` articles, `419` conditions) | ✅ |
 | 17 | [Quêtes & Rencontres](docs/17-quetes-et-monde.md) | `quest_config_0.06b` (`147` quêtes, `786` phases, `163` récompenses), `quest_text_fr` (`753`), `common_enc` (`432`) | ✅ |
+| 18 | [Fiches Yo-kai & Évolutions](docs/18-yokai-fiches-et-evolutions.md) | `CHARA_BASE` (`604`), `CHARA_PARAM` (`707`), capacités par coup (`1 564`), résistances, nourriture, `39` évolutions, `18` Perfides | ✅ |
+| 19 | [IA, Attitudes & Récompenses](docs/19-ia-attitudes-et-recompenses.md) | `battle_ai_0.01` (`13` profils, `105` règles), drops %, formules ARM32 EXP (`0x0055CA74`) & Argent (`0x0055CEEC`) | ✅ |
+| 20 | [Rencontres & Yo-kai Spots](docs/20-rencontres-et-yokai-spots.md) | `562` archives `.pck` (`XPCK`), filtrage météo/heure/montre (`0x0048E4F4`, `0x0040F420`), `170` Yo-kai Spots | ✅ |
+| 21 | [Âmes, Blasters & Systèmes](docs/21-ames-blasters-et-systemes.md) | Gemmes d'âme (`0x0040E110`), Blasters (`orge_time_def`/`chara_param`), Montre `E..S`, Mirapo (`32`), Courses, Rythme, En ligne | ✅ |
 | 99 | [Impasses](docs/99-impasses.md) | Journal des hypothèses réfutées | — |
 
 ✅ prouvé · 🟡 partiel (vérification dynamique en attente) · ❌ inconnu
@@ -64,7 +68,10 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | `tools/items.py` | Inspecter les `1 054` objets, `99` fusions et `91` boutiques (`710` articles) |
 | `tools/quests.py` | Lister/filtrer les `147` quêtes (`786` phases) et textes `quest_text_fr` |
 | `tools/activities.py` | Inspecter Club de Sport, Loterie, Grattage, Trains, Criminels, Trophées, QR et Mots de passe |
-| `tools/validate.py` | Valider en lecture seule les 29 tables extraites contre [`data/tables.json`](data/tables.json) |
+| `tools/yokai.py` | Afficher la fiche complète par Yo-kai (stats, capacités/coup, résistances, drops, amitié, évolutions, Perfides) |
+| `tools/ai_rewards.py` | Calculer EXP/Argent de combat (`0x0055CA74`, `0x0055CEEC`) et inspecter les règles IA `battle_ai_0.01` |
+| `tools/encounters.py` | Inspecter les `170` Yo-kai Spots et lister les fichiers `XPCK` des `562` cartes `.pck` |
+| `tools/validate.py` | Valider en lecture seule les 34 tables extraites contre [`data/tables.json`](data/tables.json) |
 
 ## Démarrage rapide
 

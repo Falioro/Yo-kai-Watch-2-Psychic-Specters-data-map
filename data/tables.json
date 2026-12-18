@@ -419,6 +419,73 @@
       "tags": {
         "PASSWORD_INFO": { "count": 170, "fields": 7, "stride": 36 }
       }
+    },
+    {
+      "file": "battle_ai_0.01.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/battle/battle_ai_0.01.cfg.bin",
+      "size": 4864,
+      "nodes": 150,
+      "string_table_offset": 4224,
+      "encoding": "utf-8",
+      "tags": {
+        "BTL_AI_GAMBIT_INFO": { "count": 13, "fields": 3, "stride": 20 },
+        "BTL_AI_GAMBIT_DATA": { "count": 105, "fields": 6, "stride": 32 },
+        "BTL_AI_SP_RATE_INFO": { "count": 3, "fields": 4, "stride": 24 },
+        "BTL_AI_PURIFY_RATE_INFO": { "count": 5, "fields": 7, "stride": 36 }
+      }
+    },
+    {
+      "file": "yokaispot_common_0.03c.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/map/yokaispot_common_0.03c.cfg.bin",
+      "size": 32960,
+      "nodes": 617,
+      "string_table_offset": 27984,
+      "encoding": "utf-8",
+      "tags": {
+        "YS_DATA": { "count": 170, "fields": 15, "stride": 72 },
+        "YS_NPC": { "count": 234, "fields": 5, "stride": 28 },
+        "YS_YOKAI": { "count": 207, "fields": 9, "stride": 44 }
+      }
+    },
+    {
+      "file": "warp_config.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/map/warp_config.cfg.bin",
+      "size": 2912,
+      "nodes": 34,
+      "string_table_offset": 1456,
+      "encoding": "utf-8",
+      "tags": {
+        "WARP_INFO": { "count": 32, "fields": 9, "stride": 44 }
+      }
+    },
+    {
+      "file": "race_config.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/race/race_config.cfg.bin",
+      "size": 4464,
+      "nodes": 185,
+      "string_table_offset": 4176,
+      "encoding": "utf-8",
+      "tags": {
+        "RACER_PARAM": { "count": 37, "fields": 5, "stride": 28 },
+        "RACE_INFO": { "count": 24, "fields": 1, "stride": 12 },
+        "RACE_INFO_DATA": { "count": 72, "fields": 6, "stride": 32 }
+      }
+    },
+    {
+      "file": "music_game_variable_config_0.02g.cfg.bin",
+      "archive": "yw2_a.fa",
+      "archive_path": "data/res/chart/music_game_variable_config_0.02g.cfg.bin",
+      "size": 704,
+      "nodes": 36,
+      "string_table_offset": 592,
+      "encoding": "utf-8",
+      "tags": {
+        "VALUE_INFO": { "count": 34, "fields": 2, "stride": 16 }
+      }
     }
   ]
 }

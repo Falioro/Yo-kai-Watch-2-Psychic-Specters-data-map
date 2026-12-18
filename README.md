@@ -45,6 +45,10 @@ saves, or encryption keys are stored in this repository (see
 | 15 | [Side Activities & Codes](docs/15-activites-et-codes.md) | Sports Club / Gym (`37` bosses, `7` Boss Rushes, `8` tournaments), Lottery, Scratch-offs, Trains (`26` stations), Yo-kai Criminals (`52` wks), `80` Trophies, QR (`559`), Passwords (`170`) | ✅ |
 | 16 | [Items, Fusions & Shops](docs/16-objets-fusions-boutiques.md) | `item_config` (`1,054` items), `combine_config` (`99` fusions), `91` shops (`710` listings, `419` unlock conditions) | ✅ |
 | 17 | [Quests & Encounters](docs/17-quetes-et-monde.md) | `quest_config_0.06b` (`147` quests, `786` phases, `163` rewards), `quest_text_fr` (`753`), `common_enc` (`432`) | ✅ |
+| 18 | [Yo-kai Sheets & Evolutions](docs/18-yokai-fiches-et-evolutions.md) | `CHARA_BASE` (`604`), `CHARA_PARAM` (`707`), per-hit moves (`1,564`), resistances, food, `39` evolutions, `18` Wicked | ✅ |
+| 19 | [Battle AI & Rewards](docs/19-ia-attitudes-et-recompenses.md) | `battle_ai_0.01` (`13` profiles, `105` gambit rules), drop %, ARM32 EXP (`0x0055CA74`) & Money (`0x0055CEEC`) formulas | ✅ |
+| 20 | [Map Encounters & Yo-kai Spots](docs/20-rencontres-et-yokai-spots.md) | `562` map `.pck` (`XPCK`), weather/time/Watch filters (`0x0048E4F4`, `0x0040F420`), `170` Yo-kai Spots | ✅ |
+| 21 | [Soul Gems, Blasters & Systems](docs/21-ames-blasters-et-systemes.md) | Soul Gems (`0x0040E110`), Blasters (`orge_time_def`/`chara_param`), Watch `E..S`, Warps (`32`), Races, Rhythm, Online | ✅ |
 | 99 | [Dead Ends](docs/99-impasses.md) | Log of tested and refuted hypotheses | — |
 
 ✅ proved · 🟡 partial (dynamic verification pending) · ❌ unknown
@@ -66,7 +70,10 @@ saves, or encryption keys are stored in this repository (see
 | `tools/items.py` | Inspect the `1,054` items, `99` fusions, and `91` shops (`710` listings) |
 | `tools/quests.py` | List/filter the `147` quests (`786` phases) and localized `quest_text_fr` strings |
 | `tools/activities.py` | Inspect Sports Club/Gym, Lottery, Scratch-offs, Trains, Yo-kai Criminals, Trophies, QR Codes, and Passwords |
-| `tools/validate.py` | Read-only validator checking all 29 extracted tables against [`data/tables.json`](data/tables.json) |
+| `tools/yokai.py` | Inspect full per-Yo-kai sheets (stats, per-hit moves, resistances, drops, befriending %, evolutions, Wicked tribe) |
+| `tools/ai_rewards.py` | Compute exact Battle EXP/Money (`0x0055CA74`, `0x0055CEEC`) and inspect `battle_ai_0.01` gambit rules |
+| `tools/encounters.py` | Inspect the `170` Yo-kai Spots and list internal `XPCK` files of all `562` map `.pck` archives |
+| `tools/validate.py` | Read-only validator checking all 34 extracted tables against [`data/tables.json`](data/tables.json) |
 
 ## Quick Start
 

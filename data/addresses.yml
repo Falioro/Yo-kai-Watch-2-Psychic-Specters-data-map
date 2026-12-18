@@ -133,6 +133,18 @@ battle:
   ai_condition_dispatch_data:
     addr: 0x0083EA00
     proof: "Table (string_ptr, 0, fn_ptr) : IsActorToritukuBad -> 0x0059167C, IsTargetForwardWazaDamageDown -> 0x005927DC"
+  calc_battle_exp:
+    addr: 0x0055CA74
+    proof: "Rizin pd @ 0x0055CA74..0x0055CAD0 : B<=80 -> L^2*B/500 + B/20 + L ; 81..100 -> L^2*B/10 + B/10 + L ; >100 -> B (pool @0x0055CAD4..0x0055CADC)"
+  calc_battle_money:
+    addr: 0x0055CEEC
+    proof: "Rizin pd @ 0x0055CEEC..0x0055CF48 : B<=80 -> L^2*B/1000 + B/1.5 + L ; 81..100 -> L^2*B/10 + B/10 + L ; >100 -> B (pool @0x0055CF4C..0x0055CF54)"
+  get_watch_rank:
+    addr: 0x0040F420
+    proof: "Rizin pd @ 0x0040F420 : lit *(u8*)(*(*(0x0081521C)+0x10)+0x2E) (0=E..5=S), appelé dans FUN_0048e864"
+  map_spawn_refresh:
+    addr: 0x0048E4F4
+    proof: "Ghidra C FUN_0048e4f4/0048e864/0048ed20 : max 480 (0x1E0) spots, cycle 1800 frames, filtres météo (0x0040E254), jour/nuit (0x0040E594), montre (0x0040F420)"
 
 clock_and_weather:
   clock_singleton_data:
