@@ -1,5 +1,6 @@
 # Yo-kai-Watch-2-Psychic-Specters-data-map
 
+[![CI](https://github.com/Falioro/Yo-kai-Watch-2-Psychic-Specters-data-map/actions/workflows/ci.yml/badge.svg)](https://github.com/Falioro/Yo-kai-Watch-2-Psychic-Specters-data-map/actions/workflows/ci.yml)
 [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B%20(stdlib%20only)-blue.svg)](https://www.python.org/)
