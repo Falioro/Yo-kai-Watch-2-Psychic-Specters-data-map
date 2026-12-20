@@ -203,6 +203,32 @@ capsule_crank:
     addr: 0x00674668
     proof: "Rizin pd @ 0x00674668 : retourne state[3] % bound sans avancer l'état"
 
+inventory:
+  singleton_ptr:
+    addr: 0x00815204
+    proof: "item_mgr = *(*(0x00815204)+0x10), chargé à 0x004BEC90 (GetCreatureNum) et 0x004BEDE0 (GetItemSoulNum)"
+  get_bucket_fn:
+    addr: 0x004A8388
+    proof: "Rizin pd @ 0x004A8388..0x004A8428 : dispatch field[2] vers 4 buckets de 0x2C o à item_mgr+0x04/+0x30/+0x5C/+0x88"
+  vtable_consume:
+    addr: 0x007FD398
+    proof: "RTTI N2yw21ywGDDInventoryConsumeE : bucket 0, cap 430 (@0x004A8684), consommables + créatures (insectes & poissons)"
+  vtable_equipment:
+    addr: 0x007FD838
+    proof: "RTTI N2yw23ywGDDInventoryEquipmentE : bucket 1, cap 90 (@0x004A8F70)"
+  vtable_important:
+    addr: 0x007FD860
+    proof: "RTTI N2yw23ywGDDInventoryImportantE : bucket 2, cap 180 (@0x004A9060)"
+  vtable_soul:
+    addr: 0x007FC65C
+    proof: "RTTI N2yw18ywGDDInventorySoulE : bucket 3, cap 100 (@0x004A7ED8)"
+  bitmap_find_free:
+    addr: 0x006699EC
+    proof: "Rizin pd @ 0x006699EC : recherche du premier bit 0 dans le bitmap bucket+0x18"
+  bitmap_set_bit:
+    addr: 0x005B9A88
+    proof: "Rizin pd @ 0x005B9A88 : positionne le bit (idx & 31) du mot (idx >> 5) dans bucket+0x18"
+
 anchors_ro:
   yw2_a_fa: 0x001060AD
   yw2_lg_prefix: 0x00106048

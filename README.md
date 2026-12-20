@@ -1,6 +1,10 @@
 # Yo-kai-Watch-2-Psychic-Specters-data-map
 
-[Français](README.fr.md) | [English](README.md)
+[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-blue.svg)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B%20(stdlib%20only)-blue.svg)](https://www.python.org/)
+
+[Français](README.fr.md) | [English](README.md) | [Changelog](CHANGELOG.md) | [Contributing](CONTRIBUTING.md) | [License](LICENSE)
 
 Technical reverse-engineering data map of **Yo-kai Watch 2: Psychic Specters**
 (Nintendo 3DS, Europe): NCSD/NCCH/ExeFS/RomFS containers, `ARC0` archives,
@@ -32,7 +36,7 @@ saves, or encryption keys are stored in this repository (see
 | 00 | [Container](docs/00-conteneur.md) | NCSD / NCCH / ExHeader / ExeFS / `.code` LZSS | ✅ |
 | 01 | [RomFS & ARC0](docs/01-romfs-arc0.md) | IVFC, `yw2_a.fa` (`28,587` files), `yw2_lg_*.fa`, L5CC | ✅ |
 | 02 | [CfgBin](docs/02-cfgbin.md) | `.cfg.bin` T2b format (UTF-8, Key Table, `node_size`) | ✅ |
-| 03 | [Tables](docs/03-tables.md) | 29 validated tables (`chara_base`, `chara_param`, `item_config`, `capsule`, `battle`, `soul`, `quest`, `gym`, `train`, `wanted`, `qr`, `password`, localized texts) | ✅ |
+| 03 | [Tables](docs/03-tables.md) | `34` validated tables (`362` invariants: `chara_base`, `chara_param`, `item_config`, `capsule`, `battle`, `soul`, `quest`, `gym`, `train`, `wanted`, `qr`, `password`, localized texts) | ✅ |
 | 05 | [Save Data](docs/05-save.md) | `head.yw` (`YWCipher`), `game1.yw` (AES-128-CCM + `0xF1/F2/F3`, 15 sections & dual Fisher-Yates shuffle `0x003B0DBC`) | ✅ |
 | 06 | [RNG (PRNG)](docs/06-rng.md) | Xorshift128 (`0x0011FD60` / `0x00867700`), Xorshift128 float (`0x0061DF98`), LCG (`0x001751A4` / `0x0082C6A4`), MT19937 (`0x00303624`) | ✅ |
 | 07 | [Crank-a-kai](docs/07-bingo-kai.md) | `8` machines (`68` coins), `600` prizes, `142` pools (`2,759` rates), Oni & Lucky Crank-a-kai, exact draw RNG (`0x0040B81C`) | ✅ |
@@ -43,7 +47,7 @@ saves, or encryption keys are stored in this repository (see
 | 13 | [Weather, Clock & Terror Time](docs/13-meteo-et-heure.md) | Clock (`0x0040E594`, `0x005E2E24`), weather (`22` + `66`), Blasters (`14`), Terror Time countdown `36 s`–`90 min` & `×4` rain (`0x005B0A38`, `0x005AC040`) | ✅ |
 | 14 | [Wheel, Wisps & Soultimates](docs/14-roue-lueurs-amultimes.md) | Speed / Wait Counter (`94` brackets), Tribe Unity (`16`), Wisps (`BTL_SPIRIT_APPEAR_*`), Soultimate ranks (`100..250`) & 9 `Lv.1..10` growth curves | ✅ |
 | 15 | [Side Activities & Codes](docs/15-activites-et-codes.md) | Sports Club / Gym (`37` bosses, `7` Boss Rushes, `8` tournaments), Lottery, Scratch-offs, Trains (`26` stations), Yo-kai Criminals (`52` wks), `80` Trophies, QR (`559`), Passwords (`170`) | ✅ |
-| 16 | [Items, Fusions & Shops](docs/16-objets-fusions-boutiques.md) | `item_config` (`1,054` items), `combine_config` (`99` fusions), `91` shops (`710` listings, `419` unlock conditions) | ✅ |
+| 16 | [Items, Fusions & Shops](docs/16-objets-fusions-boutiques.md) | `item_config` (`1,054` items), `combine_config` (`99` fusions), `91` shops (`710` listings, `419` unlock conditions), RAM layout `0x00815204` (`4` inventory buckets) | ✅ |
 | 17 | [Quests & Encounters](docs/17-quetes-et-monde.md) | `quest_config_0.06b` (`147` quests, `786` phases, `163` rewards), `quest_text_fr` (`753`), `common_enc` (`432`) | ✅ |
 | 18 | [Yo-kai Sheets & Evolutions](docs/18-yokai-fiches-et-evolutions.md) | `CHARA_BASE` (`604`), `CHARA_PARAM` (`707`), per-hit moves (`1,564`), resistances, food, `39` evolutions, `18` Wicked | ✅ |
 | 19 | [Battle AI & Rewards](docs/19-ia-attitudes-et-recompenses.md) | `battle_ai_0.01` (`13` profiles, `105` gambit rules), drop %, ARM32 EXP (`0x0055CA74`) & Money (`0x0055CEEC`) formulas | ✅ |

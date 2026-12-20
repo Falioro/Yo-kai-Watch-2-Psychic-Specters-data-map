@@ -1,6 +1,10 @@
 # Yo-kai-Watch-2-Psychic-Specters-data-map
 
-[Français](README.fr.md) | [English](README.md)
+[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-blue.svg)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B%20(stdlib%20only)-blue.svg)](https://www.python.org/)
+
+[Français](README.fr.md) | [English](README.md) | [Changelog](CHANGELOG.md) | [Contribuer](CONTRIBUTING.md) | [Licence](LICENSE)
 
 Cartographie technique de **Yo-kai Watch 2 : Spectres Psychiques** (Nintendo
 3DS, version européenne) : conteneurs NCSD/NCCH/ExeFS/RomFS, archives `ARC0`,
@@ -30,7 +34,7 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | 00 | [Conteneur](docs/00-conteneur.md) | NCSD / NCCH / ExHeader / ExeFS / `.code` LZSS | ✅ |
 | 01 | [RomFS & ARC0](docs/01-romfs-arc0.md) | IVFC, `yw2_a.fa` (`28 587` fichiers), `yw2_lg_*.fa`, L5CC | ✅ |
 | 02 | [CfgBin](docs/02-cfgbin.md) | Format `.cfg.bin` T2b (UTF-8, Key Table, `node_size`) | ✅ |
-| 03 | [Tables](docs/03-tables.md) | 29 tables validées (`chara_base`, `chara_param`, `item_config`, `capsule`, `battle`, `soul`, `quest`, `gym`, `train`, `wanted`, `qr`, `password`, textes FR) | ✅ |
+| 03 | [Tables](docs/03-tables.md) | `34` tables validées (`362` invariants : `chara_base`, `chara_param`, `item_config`, `capsule`, `battle`, `soul`, `quest`, `gym`, `train`, `wanted`, `qr`, `password`, textes FR) | ✅ |
 | 05 | [Sauvegarde](docs/05-save.md) | `head.yw` (`YWCipher`), `game1.yw` (AES-128-CCM + `0xF1/F2/F3`, 15 sections & double Fisher-Yates `0x003B0DBC`) | ✅ |
 | 06 | [Aléa (PRNG)](docs/06-rng.md) | Xorshift128 (`0x0011FD60` / `0x00867700`), Xorshift128 float (`0x0061DF98`), LCG (`0x001751A4` / `0x0082C6A4`), MT19937 (`0x00303624`) | ✅ |
 | 07 | [Bingo-kai](docs/07-bingo-kai.md) | `8` machines (`68` pièces), `600` lots, `142` tables (`2 759` taux), Bingo-kai Oni & Gagnant | ✅ |
@@ -41,7 +45,7 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | 13 | [Météo, Heure & Terreur](docs/13-meteo-et-heure.md) | Horloge (`0x0040E594`, `0x005E2E24`), météo (`22` + `66`), Blasters (`14`), chrono Terreur `36 s`–`90 min` & `×4` pluie (`0x005B0A38`, `0x005AC040`) | ✅ |
 | 14 | [Roue, Lueurs & Âmultimes](docs/14-roue-lueurs-amultimes.md) | Vitesse (`94` paliers), Bonus de Tribu (`16`), Lueurs (`BTL_SPIRIT_APPEAR_*`), Âmultimes (`100..250`) & 9 courbes `Lv.1..10` | ✅ |
 | 15 | [Activités & Codes](docs/15-activites-et-codes.md) | Club de Sport (`37` boss, `7` Boss Rush, `8` tournois), Loterie, Grattage, Trains (`26` gares), Criminels (`52` sem.), `80` Trophées, QR (`559`), Mots de passe (`170`) | ✅ |
-| 16 | [Objets, Fusions & Boutiques](docs/16-objets-fusions-boutiques.md) | `item_config` (`1 054` objets), `combine_config` (`99` fusions), `91` boutiques (`710` articles, `419` conditions) | ✅ |
+| 16 | [Objets, Fusions & Boutiques](docs/16-objets-fusions-boutiques.md) | `item_config` (`1 054` objets), `combine_config` (`99` fusions), `91` boutiques (`710` articles, `419` conditions), layout RAM `0x00815204` (`4` buckets d'inventaire) | ✅ |
 | 17 | [Quêtes & Rencontres](docs/17-quetes-et-monde.md) | `quest_config_0.06b` (`147` quêtes, `786` phases, `163` récompenses), `quest_text_fr` (`753`), `common_enc` (`432`) | ✅ |
 | 18 | [Fiches Yo-kai & Évolutions](docs/18-yokai-fiches-et-evolutions.md) | `CHARA_BASE` (`604`), `CHARA_PARAM` (`707`), capacités par coup (`1 564`), résistances, nourriture, `39` évolutions, `18` Perfides | ✅ |
 | 19 | [IA, Attitudes & Récompenses](docs/19-ia-attitudes-et-recompenses.md) | `battle_ai_0.01` (`13` profils, `105` règles), drops %, formules ARM32 EXP (`0x0055CA74`) & Argent (`0x0055CEEC`) | ✅ |
