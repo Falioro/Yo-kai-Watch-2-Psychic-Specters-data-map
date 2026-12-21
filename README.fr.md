@@ -7,6 +7,8 @@
 
 [Français](README.fr.md) | [English](README.md) | [Changelog](CHANGELOG.md) | [Contribuer](CONTRIBUTING.md) | [Licence](LICENSE)
 
+> **Écosystème Yo-kai Watch 3DS RE :** [YKW1 Data Map](https://github.com/Falioro/ykw-re-data-map) · **[YKW2 Spectres Psychiques Data Map](https://github.com/Falioro/Yo-kai-Watch-2-Psychic-Specters-data-map)** · [YKW3 Data Map](https://github.com/Falioro/ykw3-re-data-map) · [YKW1 Mod Kaizo](https://github.com/Falioro/ykw-kaizo)
+
 Cartographie technique de **Yo-kai Watch 2 : Spectres Psychiques** (Nintendo
 3DS, version européenne) : conteneurs NCSD/NCCH/ExeFS/RomFS, archives `ARC0`,
 tables `.cfg.bin`, scripts `.xq`, PRNG et adresses `.code` — accompagnée
