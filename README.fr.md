@@ -81,6 +81,41 @@ présent dans ce dépôt (voir [LEGAL.md](LEGAL.md)).
 | `tools/encounters.py` | Inspecter les `170` Yo-kai Spots et lister les fichiers `XPCK` des `562` cartes `.pck` |
 | `tools/validate.py` | Valider en lecture seule les 34 tables extraites contre [`data/tables.json`](data/tables.json) |
 
+## Miroir CLI Rust (`rust/` — `ykw2`)
+
+Un miroir autonome en Rust pur des 18 outils Python est disponible dans
+[`rust/`](rust/), sans dépendance Python à l'exécution (incluant des clients
+TCP GDB RSP natifs pour `azahar-crank` et `azahar-inventory`) et vérifié par
+tests différentiels Rust vs Python (`cargo test`). `tools/` reste intact.
+
+| Outil Python | Sous-commande Rust |
+|---|---|
+| `tools/l5cc.py` | `ykw2 l5cc <input> [-o <out>]` |
+| `tools/lzss.py` | `ykw2 lzss <rom> [-o <out>]` |
+| `tools/cfgbin.py` | `ykw2 cfgbin <path> [--tags] [--dump N]` |
+| `tools/rng.py` | `ykw2 rng {xorshift\|lcg} [--seed N] [--count N] [--bound N]` |
+| `tools/yw_save.py` | `ykw2 save {decrypt\|encrypt} <src> <dst> [--seed N]` |
+| `tools/arc0_extract.py` | `ykw2 arc0 --archive <fa> [--list \| --name <path>]` |
+| `tools/xq.py` | `ykw2 xq <script.xq>` |
+| `tools/capsule.py` | `ykw2 capsule --dir <dir> [--machines \| --pool <id>]` |
+| `tools/crank_predict.py` | `ykw2 crank-predict --dir <dir> --pool <id> --state <x y z w>` |
+| `tools/yokai.py` | `ykw2 yokai --dir <dir> [--name <q> \| --tribe <n> \| --evolutions]` |
+| `tools/items.py` | `ykw2 items --dir <dir> [--summary] [--fusions] [--shops --archive <fa>]` |
+| `tools/encounters.py` | `ykw2 encounters [--dir <dir> --spots] [--archive <fa> --map <id>]` |
+| `tools/quests.py` | `ykw2 quests --dir <dir> [--grep <q>]` |
+| `tools/activities.py` | `ykw2 activities --dir <dir> [--summary] [--gym]` |
+| `tools/ai_rewards.py` | `ykw2 ai-rewards [--dir <dir>] [--base-exp N] [--base-money N] [--level N]` |
+| `tools/validate.py` | `ykw2 validate --dir <dir> [--spec <json>]` |
+| `tools/azahar_crank.py` | `ykw2 azahar-crank [--host H] [--port P] [--dir <dir>] [--oni] [--dump-slots]` |
+| `tools/azahar_inventory.py` | `ykw2 azahar-inventory [--dir <dir>] [--list \| --search <q> \| --give <q>]` |
+
+```powershell
+cd rust
+cargo build --release
+cargo test            # tests unitaires + parité différentielle Rust vs Python
+cargo clippy --all-targets -- -D warnings
+```
+
 ## Démarrage rapide
 
 ```powershell
