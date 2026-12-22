@@ -1,4 +1,4 @@
-//! Pure-Rust mirror of `Yo-kai-Watch-2-Psychic-Specters-data-map/tools/*.py`.
+//! Pure-Rust mirror of `ykw2-re-data-map/tools/*.py`.
 
 pub mod activities;
 pub mod ai_rewards;

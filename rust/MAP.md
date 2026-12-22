@@ -1,4 +1,4 @@
-# Migration Map — `Yo-kai-Watch-2-Psychic-Specters-data-map` → `ykw2`
+# Migration Map — `ykw2-re-data-map` → `ykw2`
 
 | Wave | Python Tool | Rust Module | Subcommand | Status | Parity & Tests |
 |---|---|---|---|---|---|

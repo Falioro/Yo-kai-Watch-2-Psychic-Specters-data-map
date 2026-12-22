@@ -1,9 +1,10 @@
 [package]
 name = "ykw2"
-version = "0.1.0"
+version = "1.1.0"
 edition = "2021"
 license = "MIT"
-description = "Pure-Rust CLI mirror of Yo-kai-Watch-2-Psychic-Specters-data-map tools (Nintendo 3DS)"
+repository = "https://github.com/Falioro/ykw2-re-data-map"
+description = "Pure-Rust CLI mirror of ykw2-re-data-map tools (Yo-kai Watch 2, Nintendo 3DS)"
 
 [dependencies]
 clap = { version = "4", features = ["derive"] }

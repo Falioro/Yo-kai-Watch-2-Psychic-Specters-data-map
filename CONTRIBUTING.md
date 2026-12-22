@@ -1,6 +1,6 @@
 # Contribuer / Contributing
 
-Merci de vouloir contribuer à **Yo-kai-Watch-2-Psychic-Specters-data-map**.  
+Merci de vouloir contribuer à **ykw2-re-data-map**.  
 Toute contribution doit respecter les règles ci-dessous (voir aussi [LEGAL.md](LEGAL.md)).
 
 ## 1. Discipline de preuve (zéro invention)

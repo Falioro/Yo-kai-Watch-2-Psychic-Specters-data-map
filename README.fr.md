@@ -1,13 +1,14 @@
-# Yo-kai-Watch-2-Psychic-Specters-data-map
+# ykw2-re-data-map
 
-[![CI](https://github.com/Falioro/Yo-kai-Watch-2-Psychic-Specters-data-map/actions/workflows/ci.yml/badge.svg)](https://github.com/Falioro/Yo-kai-Watch-2-Psychic-Specters-data-map/actions/workflows/ci.yml)
-[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-blue.svg)](CHANGELOG.md)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![CI](https://github.com/Falioro/ykw2-re-data-map/actions/workflows/ci.yml/badge.svg)](https://github.com/Falioro/ykw2-re-data-map/actions/workflows/ci.yml)
+[![Release v1.1.0](https://img.shields.io/badge/release-v1.1.0-blue.svg)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/code-MIT-green.svg)](LICENSE)
+[![Docs: CC BY-NC-SA 4.0](https://img.shields.io/badge/docs%20%26%20data-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE-docs.md)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B%20(stdlib%20only)-blue.svg)](https://www.python.org/)
 
 [Français](README.fr.md) | [English](README.md) | [Changelog](CHANGELOG.md) | [Contribuer](CONTRIBUTING.md) | [Licence](LICENSE)
 
-> **Écosystème Yo-kai Watch 3DS RE :** [YKW1 Data Map](https://github.com/Falioro/ykw-re-data-map) · **[YKW2 Spectres Psychiques Data Map](https://github.com/Falioro/Yo-kai-Watch-2-Psychic-Specters-data-map)** · [YKW3 Data Map](https://github.com/Falioro/ykw3-re-data-map) · [YKW1 Mod Kaizo](https://github.com/Falioro/ykw-kaizo)
+> **Écosystème Yo-kai Watch 3DS RE :** [YKW1 Data Map](https://github.com/Falioro/ykw1-re-data-map) · **[YKW2 Spectres Psychiques Data Map](https://github.com/Falioro/ykw2-re-data-map)** · [YKW3 Data Map](https://github.com/Falioro/ykw3-re-data-map)
 
 Cartographie technique de **Yo-kai Watch 2 : Spectres Psychiques** (Nintendo
 3DS, version européenne) : conteneurs NCSD/NCCH/ExeFS/RomFS, archives `ARC0`,
@@ -145,3 +146,15 @@ python -m unittest discover -s tests -v
   Extrayez les tables avec `tools/arc0_extract.py` puis lancez
   `tools/validate.py` : les différences de compteurs ou de tailles s'afficheront
   ligne par ligne.
+
+## Licence
+
+- `docs/` et `data/` : [CC BY-NC-SA 4.0](LICENSE-docs.md)
+- `tools/`, `tests/` et `rust/` : [MIT](LICENSE)
+
+## Avertissement
+
+Projet de recherche indépendant, sans affiliation avec Nintendo, Level-5 ou
+leurs filiales. Aucun fichier du jeu n'est hébergé ni distribué ici : uniquement
+des notes, des structures, des mesures et des scripts. Vous devez fournir votre
+propre dump. Voir [LEGAL.md](LEGAL.md).

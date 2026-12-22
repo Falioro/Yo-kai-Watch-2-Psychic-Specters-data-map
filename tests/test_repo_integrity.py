@@ -30,6 +30,7 @@ ROOT_MARKDOWN_FILES = (
     "CHANGELOG.md",
     "CONTRIBUTING.md",
     "LEGAL.md",
+    "LICENSE-docs.md",
 )
 
 ADDR_KEY_RE = re.compile(r"^\s*(addr|[a-z0-9_]*_ptr|vtable_[a-z0-9_]+):\s*(0x[0-9A-Fa-f]+)\s*$")

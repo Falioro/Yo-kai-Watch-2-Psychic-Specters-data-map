@@ -1,13 +1,14 @@
-# Yo-kai-Watch-2-Psychic-Specters-data-map
+# ykw2-re-data-map
 
-[![CI](https://github.com/Falioro/Yo-kai-Watch-2-Psychic-Specters-data-map/actions/workflows/ci.yml/badge.svg)](https://github.com/Falioro/Yo-kai-Watch-2-Psychic-Specters-data-map/actions/workflows/ci.yml)
-[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-blue.svg)](CHANGELOG.md)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![CI](https://github.com/Falioro/ykw2-re-data-map/actions/workflows/ci.yml/badge.svg)](https://github.com/Falioro/ykw2-re-data-map/actions/workflows/ci.yml)
+[![Release v1.1.0](https://img.shields.io/badge/release-v1.1.0-blue.svg)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/code-MIT-green.svg)](LICENSE)
+[![Docs: CC BY-NC-SA 4.0](https://img.shields.io/badge/docs%20%26%20data-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE-docs.md)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B%20(stdlib%20only)-blue.svg)](https://www.python.org/)
 
 [Français](README.fr.md) | [English](README.md) | [Changelog](CHANGELOG.md) | [Contributing](CONTRIBUTING.md) | [License](LICENSE)
 
-> **Yo-kai Watch 3DS RE Ecosystem:** [YKW1 Data Map](https://github.com/Falioro/ykw-re-data-map) · **[YKW2 Psychic Specters Data Map](https://github.com/Falioro/Yo-kai-Watch-2-Psychic-Specters-data-map)** · [YKW3 Data Map](https://github.com/Falioro/ykw3-re-data-map) · [YKW1 Kaizo Mod](https://github.com/Falioro/ykw-kaizo)
+> **Yo-kai Watch 3DS RE Ecosystem:** [YKW1 Data Map](https://github.com/Falioro/ykw1-re-data-map) · **[YKW2 Psychic Specters Data Map](https://github.com/Falioro/ykw2-re-data-map)** · [YKW3 Data Map](https://github.com/Falioro/ykw3-re-data-map)
 
 Technical reverse-engineering data map of **Yo-kai Watch 2: Psychic Specters**
 (Nintendo 3DS, Europe): NCSD/NCCH/ExeFS/RomFS containers, `ARC0` archives,
@@ -146,3 +147,15 @@ python -m unittest discover -s tests -v
 - **How do I check another region or version (US / JP / Bony Spirits / Fleshy Souls)?**
   Extract the tables with `tools/arc0_extract.py` and run `tools/validate.py`:
   any count, stride, or size differences are reported line by line.
+
+## License
+
+- `docs/` and `data/`: [CC BY-NC-SA 4.0](LICENSE-docs.md)
+- `tools/`, `tests/`, and `rust/`: [MIT](LICENSE)
+
+## Disclaimer
+
+Independent research project, not affiliated with, associated with, authorised
+or endorsed by Nintendo, Level-5, or any of their subsidiaries. No game file is
+hosted or distributed here: only notes, structures, measurements, and scripts.
+You must supply your own dump. See [LEGAL.md](LEGAL.md).

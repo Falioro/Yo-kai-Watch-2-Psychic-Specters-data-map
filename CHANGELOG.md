@@ -1,7 +1,24 @@
 # Changelog
 
-Toutes les évolutions notables de **Yo-kai-Watch-2-Psychic-Specters-data-map** sont consignées ici.  
+Toutes les évolutions notables de **ykw2-re-data-map** sont consignées ici.  
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et [Semantic Versioning](https://semver.org/lang/fr/).
+
+## [1.1.0] - 2026-12-22
+
+### Ajouté
+
+- **Miroir CLI Rust pur `ykw2` (`rust/`)** : binaire autonome sans dépendance Python reproduisant les `18` outils Python (`l5cc`, `lzss`, `cfgbin`, `rng`, `save`, `arc0`, `xq`, `capsule`, `crank-predict`, `yokai`, `items`, `encounters`, `quests`, `activities`, `ai-rewards`, `validate`, ainsi que les clients TCP GDB RSP natifs `azahar-crank` et `azahar-inventory`).
+- **Tests de parité différentielle Rust vs Python (`rust/tests/parity.rs`)** et job CI `rust` sur Ubuntu + Windows (`cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`).
+- **`.github/dependabot.yml`** : mises à jour hebdomadaires automatisées pour `github-actions` et `cargo` (`/rust`).
+- **`LICENSE-docs.md`** : licence **CC BY-NC-SA 4.0** pour `docs/` et `data/` (alignée sur YKW1 et YKW3), ajoutée aux contrôles de `tests/test_repo_integrity.py`.
+- **`ADR-008` (`rust/DECISIONS.md`)** : documentation de la duplication assumée des parseurs Level-5/3DS et de la trajectoire d'évolution vers un crate commun `ykw-core`.
+
+### Modifié
+
+- **Dépôt renommé** de `Yo-kai-Watch-2-Psychic-Specters-data-map` en **`ykw2-re-data-map`** ; badges, URLs, docs, `CONTRIBUTING.md` et métadonnées Cargo mis à jour (GitHub redirige l'ancienne URL).
+- **Licences harmonisées** : ajout des sections `License` / `Licence` (double licence : `docs/` & `data/` en CC BY-NC-SA 4.0 ; `tools/`, `tests/` et `rust/` en MIT) et `Disclaimer` / `Avertissement` dans les deux README, ainsi que du badge `Docs: CC BY-NC-SA 4.0`.
+- **Écosystème nettoyé** : liens cassés vers le dépôt privé `ykw-kaizo` retirés des README publics ; liens croisés mis à jour vers `ykw1-re-data-map`.
+- Version de `rust/Cargo.toml` portée à `1.1.0`.
 
 ## [1.0.0] - 2026-12-20
 
